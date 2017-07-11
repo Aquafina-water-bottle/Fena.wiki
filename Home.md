@@ -1,1 +1,3 @@
-Welcome to hell
+Welcome to the Command Compiler Unlimited Wiki!
+
+tl;dr it's like [CBP](zipkrowd.com/tools.htm#cbp) except it's made by me and it looks slightly different and it's being updated use mcfunctions in 1.12
