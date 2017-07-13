@@ -29,7 +29,10 @@ GROUP {Grp_HelloWorld}:
 ## Config File
 The config file is named `CCU.ini`. You should see it as soon as you open the CCU folder. Open that baby up.
 
-The main variables to focus on is `regFilePath` and `mcVersion`. If you are using version 1.10.x, set mcVersion as '1'. If you are using version 1.11.x, set mcVersion  as '2'. If you are using version 1.12.x, set mcVersion  as '3'. Set regFilePath as the full file path to 'HelloWorld.ccu' (if you're using NPP, you can right click the file tab and select 'Full File Path to Clipboard'.)
+The main variables to focus on is `regFilePath` and `mcVersion`. If you are using version 1.10.x, set mcVersion as '1'. If you are using version 1.11.x, set mcVersion  as '2'. If you are using version 1.12.x, set mcVersion  as '3'. Set regFilePath as the full file path to 'HelloWorld.ccu'
+
+> #### Note for NPP Users
+> You can right click the file tab and select 'Full File Path to Clipboard' to paste the file path in.
 
 
 
