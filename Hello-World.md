@@ -1,4 +1,4 @@
-This page is intended to introduce how to use the very fundamentals of CCU.
+This page is intended to introduce the very fundamentals of CCU.
 
 ### Table of Contents
 * [Notepad++ vs Sublime](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#notepad-vs-sublime)
