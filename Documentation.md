@@ -396,6 +396,15 @@ UNASSIGN {[GLOBAL] <ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+## If
+**Syntax**
+```
+IF {<String> <`=`|`!=`> <String>}:
+	say code block when true
+IF {<Number> <`=`|`!=`|`>=`|`<=`|`>`|`<`> <Number>}:
+	say code block when true
+
+```
 
 
 
