@@ -2,7 +2,13 @@ So this will be more populated with info once I'm done but right now it's just h
 everything
 
 ### Table of Contents
-* [Primary Statements](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
+* **Formatting**
+* * Curly Brackets
+* * Tabulation
+* * Skipping Lines
+* * Comments & Comment blocks
+
+* [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
 * * [Define](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#define)
 * * [Functions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#functions)
@@ -10,6 +16,37 @@ everything
 * * [Import](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#import)
 * * [Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#options)
 * * [Unassign](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#unassign)
+* * If
+* * Loop
+* * Use
+* * Group
+* * Conditional
+* * MFunc
+* **Secondary Statements**
+* * Calc
+* * Sin & Cos & Tan
+* **Shared Characteristics for Variables**
+* * Parameters
+* * Coordinate Parameters
+* * Null
+* **Shortcuts**
+* * Execute Shortcuts
+* * Function Shortcuts
+* * Scoreboard Shortcuts
+* * Selector Shortcuts
+* **Config**
+* * importLibraryPath
+* * preventServerKick
+* * serverPlugins & serverOverrideArray
+* * groupSuffixPulse & groupSuffixPulse
+* * RCON (rconEnable, rconFunction, etc.)
+* * minecraftCommandsArray
+* * blockArray
+* * selectorArray
+* * targetSelectorArray
+* **Other**
+* * Group Coordinates
+* * Number Precision
 
 # Primary Statements
 These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
