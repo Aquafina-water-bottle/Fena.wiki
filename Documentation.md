@@ -69,6 +69,7 @@ Sometimes, commands such as 'tellraw' and 'summon' can take up too much horizont
 * * Any whitespace to the right of all the lines except the first line will be removed
 * * Instead of having to type `*/` and `/*` immediately if there are multiple long commands, `-/-` can be used instead.
 * * This will be immediately parsed as one line. Even if you put any primary statements such as 'LOOP {1 3 + 1}:' within it, that will be shoved into that singular line.
+
 **Example**
 ```
 /*
@@ -155,6 +156,7 @@ summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledS
 * * Unlike the previous method, this will only be parsed once the GROUPs and MFUNCs are parsed
 * * This essentially reduces its purpose to support 'LOOP' to iterate through multiple numbers or elements while maintaining it to be on the same line
 * * Any whitespace to the right of all the lines except the first line will be removed (like always)
+
 **Example**
 ```
 LOOP {1 10 + 1}:
