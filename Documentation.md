@@ -366,6 +366,24 @@ OPTIONS:
 	[keepCoordsOption <true|false>]
 ```
 
+* `blockOption` is what block type all the command block groups will be
+* * Defaults to `air 0`
+* `coordsOption` is the corner of each block groups, and can be relative
+* * If they are relative, coordinates directed at groups will not work in mcfunction files
+* * Defaults to `~5 ~5 ~5`
+* `styleOption` contains 2 parts, one on the horizontal direction and the other on the vertical height
+* * Defaults to `+X 16`
+* `parseOption` is whether or not it outputs the '_parsed.txt' file
+* * Defaults to `true`
+* `commandOption` is whether or not it outputs the '_cmd.txt' file
+* * Defaults to `true`
+* `combinerOption` is whether or not it outputs the '_combiner' file
+* * Defaults to `true`
+* `filePathFuncOption` is the file path to where all the mcfunction files will be stored from this document
+* * Defaults to null
+* `keepCoordsOption` is useless at the moment and might get removed so that's that
+* * Defaults to `who cares`
+
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Unassign
