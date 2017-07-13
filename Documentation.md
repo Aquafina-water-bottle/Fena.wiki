@@ -410,7 +410,7 @@ IF {<Number> < = | != | >= | <= | > | < > <Number>}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-# Loop
+## Loop
 This is essentially a for loop, either iterating through a list of strings or a set of numbers.
 
 **Syntax**
@@ -424,7 +424,7 @@ LOOP {String1;String2;[etc..]}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-# Use
+## Use
 Use adds a certain bit of text at the beginning or at the end of the given lines. Whether it also adds a space or not will be determined whether `NOSPACE` exists. This normally defaults to `BEG`.
 
 **Syntax**
@@ -436,6 +436,29 @@ USE {[BEG|END] [NOSPACE] <String>}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+## Conditional
+This is just to make the command blocks within it conditional command blocks.
 
+**Syntax**
+```
+COND:
+	command 1
+	command 2
+```
 
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Group
+This is the main method of organizing commands within command blocks. All commands that you want to put into a singular group should be encapsulated by this.
+
+**Syntax**
+```
+GROUP {[PULSE|CLOCK] [BLOCK <Block> [Data]] <Group Name>}:
+	command 1
+	command 2
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## McFunctions
 
