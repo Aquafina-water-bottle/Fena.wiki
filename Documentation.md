@@ -5,7 +5,7 @@
 * * Curly Brackets
 * * Tabulation
 * * Skipping Lines
-* * Comments & Comment blocks
+* * Comments & Comment Blocks
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
