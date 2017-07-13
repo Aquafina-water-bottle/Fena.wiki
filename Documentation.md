@@ -7,7 +7,7 @@ everything
 * * [Define](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#define)
 
 # Primary Statements
-These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional.
+These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
 
 ## Array
 **Syntax (Regular)**
@@ -124,4 +124,57 @@ summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
 ///	turns to the following:
 summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
 ```
+
+## Functions
+**Syntax**
+```
+FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
+	literally
+	anything
+	can
+	go
+	here
+```
+
+## Function Calls
+**Syntax**
+```
+CALL {Function_Name}
+CALL {Function_Name;Another_Function;[etc.]}
+
+OR
+
+Function_Name
+Another_Function
+```
+
+## Import
+**Syntax**
+```
+IMPORT {[LIBRARY|WITHIN] [*] [GROUPCOORDS (Currently unimplemented)] <File name or directory>}
+```
+
+## Options
+**Syntax**
+```
+OPTIONS:
+	[blockOption <Block> [Data]]
+	[coordsOption <Coordinates>]
+	[styleOption <+X|-X|+Z|-Z> <Integer>]
+	[parseOption <true|false>]
+	[commandOption <true|false>]
+	[combinerOption <true|false>]
+	[filePathFuncOption <Directory>]
+	[keepCoordsOption <true|false>]
+```
+
+## Unassign
+**Syntax**
+```
+UNASSIGN {<ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
+```
+
+
+
+
 
