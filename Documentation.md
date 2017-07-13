@@ -304,7 +304,7 @@ DEF [GLOBAL] [COORDS|TELE] <Name> <NULL|Literally_Anything>
 DEF GLOBAL $Duration$ Duration:2147483647
 summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
 
-///	turns to the following:
+///	returns to the following:
 summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
 ```
 
@@ -397,13 +397,39 @@ UNASSIGN {[GLOBAL] <ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## If
+This allows for easy comparison between either strings or numbers. Note that anything within <Number> can be a calculation for another number. Imagine there's an imaginary `CALC()` encapsulating <Number>.
+
 **Syntax**
 ```
-IF {<String> <`=`|`!=`> <String>}:
+IF {<String> < = | != > <String>}:
 	say code block when true
-IF {<Number> <`=`|`!=`|`>=`|`<=`|`>`|`<`> <Number>}:
+IF {<Number> < = | != | >= | <= | > | < > <Number>}:
 	say code block when true
 
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+# Loop
+This is essentially a for loop, either iterating through a list of strings or a set of numbers.
+
+**Syntax**
+```
+FOR {<Beginning Number> <Ending Number> < + | - | * | / | ^ > <Incrementing Number>}:
+	say |0|
+
+FOR {String1;String2;[etc..]}:
+	say |0|
+```
+
+# Use
+Use adds a certain bit of text at the beginning or at the end of the given lines. Whether it also adds a space or not will be determined whether `NOSPACE` exists. This normally defaults to `BEG`.
+
+**Syntax**
+```
+USE {[BEG|END] [NOSPACE] <String>}:
+	line 1
+	line 2
 ```
 
 
