@@ -35,31 +35,31 @@ ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
 **Usage (Regular)**
 ```
 ///	Gets the 4th element in a normal array
-	Arr_Name[3]
+Arr_Name[3]
 	
 ///	Returns the entire array in a list format separated by ';'
-	Arr_Name[S]
+Arr_Name[S]
 	
 ///	Returns the length of the array subtracted by one
-	Arr_Name[L]
+Arr_Name[L]
 ```
 
 **Usage (2D)**
 ```
 ///	Gets the 5th element in the 4th array
-	Arr_Name[3][4]
-	
+Arr_Name[3][4]
+
 ///	Returns 'Returns array #4 in a list format separated by ';'
-	Arr_Name[3][S]
-	
+Arr_Name[3][S]
+
 ///	Returns the length of the given array within the 2D array subtracted by one
-	Arr_Name[3][L]
-	
+Arr_Name[3][L]
+
 ///	Returns the number of elements within all arrays
-	Arr_Name[L][L]
-	
+Arr_Name[L][L]
+
 ///	Returns the number of arrays within the 2D array subtracted by one
-	Arr_Name[L]
+Arr_Name[L]
 ```
 
 **Example**
