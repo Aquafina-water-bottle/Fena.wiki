@@ -380,7 +380,7 @@ OPTIONS:
 * `combinerOption` is whether or not it outputs the '_combiner' file
 * * Defaults to `true`
 * `filePathFuncOption` is the file path to where all the mcfunction files will be stored from this document
-* * Defaults to null
+* * Defaults to `null`
 * `keepCoordsOption` is useless at the moment and might get removed so that's that
 * * Defaults to `who cares`
 
