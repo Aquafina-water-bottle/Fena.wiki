@@ -31,9 +31,15 @@ The config file is named `CCU.ini`. You should see it as soon as you open the CC
 
 The main variables to focus on is `regFilePath` and `mcVersion`. If you are using version 1.10.x, set mcVersion as '1'. If you are using version 1.11.x, set mcVersion  as '2'. If you are using version 1.12.x, set mcVersion  as '3'. Set regFilePath as the full file path to 'HelloWorld.ccu'
 
+Oh also, save the file. Yeah. Do that.
+
 > #### Note for NPP Users
 > You can right click the file tab and select 'Full File Path to Clipboard' to paste the file path in.
 
+## Running CCU
+Double-click 'CCU_Pause.bat'. If the message 'Successfully compiled the file [FileName]' appears, then everything was done correctly! If not...
 
-
-
+## Troubleshooting
+* Double check that everything was entered correctly
+* If an error popped up starting with 'ERROR: ', try to follow that to the source of the problem
+* If an error popped up as either 'UNKNOWN ERROR: ' or something along the lines of 'Exception in thread "main"', report that [here](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/issues) with the full config file and ccu file.
