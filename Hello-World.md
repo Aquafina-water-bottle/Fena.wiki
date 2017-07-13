@@ -43,3 +43,4 @@ Double-click 'CCU_Pause.bat'. If the message 'Successfully compiled the file [Fi
 * Double check that everything was entered correctly
 * If an error popped up starting with 'ERROR: ', try to follow that to the source of the problem
 * If an error popped up as either 'UNKNOWN ERROR: ' or something along the lines of 'Exception in thread "main"', report that [here](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/issues) with the full config file and ccu file.
+* Ask me for help (links will be provided in the future because I didn't make anything for this yet @_@)
