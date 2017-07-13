@@ -119,5 +119,9 @@ DEF [GLOBAL] [COORDS|TELE] <Name> <NULL|Literally_Anything>
 **Example**
 ```
 DEF GLOBAL $Duration$ Duration:2147483647
+summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
+
+///	turns to the following:
+summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
 ```
 
