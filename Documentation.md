@@ -14,9 +14,9 @@
 * * [Import](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#import)
 * * [Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#options)
 * * [Unassign](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#unassign)
-* * If
-* * Loop
-* * Use
+* * [If](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#if)
+* * [Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)
+* * [Use](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#use)
 * * Group
 * * Conditional
 * * MFunc
@@ -415,12 +415,14 @@ This is essentially a for loop, either iterating through a list of strings or a 
 
 **Syntax**
 ```
-FOR {<Beginning Number> <Ending Number> < + | - | * | / | ^ > <Incrementing Number>}:
+LOOP {<Beginning Number> <Ending Number> < + | - | * | / | ^ > <Incrementing Number>}:
 	say |0|
 
-FOR {String1;String2;[etc..]}:
+LOOP {String1;String2;[etc..]}:
 	say |0|
 ```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Use
 Use adds a certain bit of text at the beginning or at the end of the given lines. Whether it also adds a space or not will be determined whether `NOSPACE` exists. This normally defaults to `BEG`.
@@ -431,6 +433,8 @@ USE {[BEG|END] [NOSPACE] <String>}:
 	line 1
 	line 2
 ```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 
 
