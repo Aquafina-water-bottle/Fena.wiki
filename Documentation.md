@@ -1,5 +1,4 @@
-So this will be more populated with info once I'm done but right now it's just here to store the correct syntax for 
-everything
+# WORK IN PROGRESS
 
 ### Table of Contents
 * **Formatting**
