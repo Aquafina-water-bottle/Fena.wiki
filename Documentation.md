@@ -458,7 +458,19 @@ GROUP {[PULSE|CLOCK] [BLOCK <Block> [Data]] <Group Name>}:
 	command 2
 ```
 
+`BLOCK` is used to override `blockOption` within the `OPTIONS` encapsulation. For example, if you want to activate only 2 groups when put into the world, they can be set as redstone blocks.
+
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## McFunctions
+## MFunc
+This is the main method of organizing commands within mcfunction files. All commands you want to put into a singular mcfunction file should be encapsulated by this.
+
+**Syntax**
+```
+MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
+	command 1
+	command 2
+```
+
+`BRANCH` is used to give this a visual organization look, as any `MFUNC` statement within the `MFUNC BRANCH` statement will also have the file path added to the back of the file name. If there are more `BRANCH` statements within it, all preceeding file paths will be added to the back of the file name.
 
