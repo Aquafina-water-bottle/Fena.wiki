@@ -79,35 +79,35 @@ say Arr_Name[3]
 ///	Gets '-62.43 14 421.6;-64.43 14 421.6;-66.43 14 421.6;-68.43 14 421.6;-68.4 14 415.6;-66.4 14 415.6;-64.4 14 415.6'
 say Arr_Name[S]
 
-///	Gets '7'
+///	Gets '6'
 say Arr_Name[L]
 
 
 ARRAY {GLOBAL Arr_Test}:
 	{
-		say element1
-		say element2
-		say element3
+		element1
+		element2
+		element3
 	} {
-		say element1_1
+		element1_1
 		NULL
-		say element1_3
+		element1_3
 	}
 
 ///	Gets 'element1_3'
-	Arr_Name[1][2]
-	
+say Arr_Test[1][2]
+
 ///	Returns 'element1_1;;element1_3'
-	Arr_Name[3][S]
-	
+say Arr_Test[1][S]
+
 ///	Returns '2'
-	Arr_Name[0][L]
-	
+say Arr_Test[0][L]
+
 ///	Returns '6'
-	Arr_Name[L][L]
-	
+say Arr_Test[L][L]
+
 ///	Returns '1'
-	Arr_Name[L]
+say Arr_Test[L]
 ```
 
 ## Define
