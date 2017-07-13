@@ -5,7 +5,7 @@ This page is intended to introduce how to use the very fundamentals of CCU.
 * [Making the CCU File](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#making-the-ccu-file)
 * [Config File](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#config-file)
 * [Running CCU](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#running-ccu)
-* [Troubleshooting](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#troubleshooting)
+* [Basic Troubleshooting](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#troubleshooting)
 
 ## Notepad++ vs Sublime
 I have no idea how to use Sublime, but what I do know is that there's a Notepad++ (NPP) language file named 'CCU.xml' that you can import into NPP. To do that, do the following:
@@ -41,7 +41,7 @@ Oh also, save the file. Yeah. Do that.
 ## Running CCU
 Double-click 'CCU_Pause.bat'. If the message 'Successfully compiled the file [FileName]' appears, then everything was done correctly! If not...
 
-## Troubleshooting
+## Basic Troubleshooting
 * Double check that everything was entered correctly
 * If an error popped up starting with 'ERROR: ', try to follow that to the source of the problem
 * If an error popped up as either 'UNKNOWN ERROR: ' or something along the lines of 'Exception in thread "main"', report that [here](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/issues) with the full config file and ccu file.
