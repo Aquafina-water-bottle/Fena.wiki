@@ -2,8 +2,7 @@
 
 ### Table of Contents
 * **Formatting**
-* * Curly Brackets
-* * Tabulation
+* * General
 * * Skipping Lines
 * * Comments & Comment Blocks
 
@@ -48,10 +47,138 @@
 * * Number Precision
 * * Updating CCU
 
+# Formatting
+Similar to Python, this language is dependent on specific formatting. You can't just have everything on one line.
+
+## General
+For each primary statement that consists of more than one line, an additional tab space is required after it. To end the statement, remove the tab space and keep writing from then on.
+Primary statements are formatted in one of the following three ways:
+1. 'NAME' proceeded with ':' (meaning no arguments are required)
+2. 'NAME' proceeded with '{Arguments}' (meaning it is a single line statement, and no additional tabulation is required)
+3. 'NAME' proceeded with '{Arguments}:' (meaning it is a multi line statement, and future tabulation is required)
+
+## Skipping Lines
+Sometimes, commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to prevent that.
+* Anything between `/*` and `*/` will be parsed as one line.
+* * These must be put at the beginning of a line
+* * Anything to the right of these characters will be skipped while compiling, so the code must be between them.
+* * Any whitespace to the right of all the lines except the first line will be removed
+* * Instead of having to type `*/` and `/*` immediately if there are multiple long commands, `-/-` can be used instead.
+* * This will be immediately parsed as one line. Even if you put any primary statements such as 'LOOP {1 3 + 1}:' within it, that will be shoved into that singular line.
+**Example**
+```
+/*
+///	Stealth (Green)
+	summon ArmorStand -58.6 17.75 433.5 
+	{Tags:["RREntity","RRDisplayStand"],
+	DisabledSlots:2096896,
+	NoGravity:1,
+	NoBasePlate:1,
+	ShowArms:1,
+	Small:0,
+	Invulnerable:1,
+	PersistenceRequired:1,
+	Invisible:0,
+	Rotation:[90f,0f],
+	Pose:{
+		Body:[0f,0f,0f],
+		Head:[5f,0f,0f],
+		LeftArm:[40f,0f,0f],
+		RightArm:[-50f,0f,0f],
+		LeftLeg:[-40f,0f,0f],
+		RightLeg:[60f,0f,0f]
+		},
+	ArmorItems:
+	[
+		{},
+		{},
+		{},
+		{id:wool,Count:1,Damage:5}
+	],
+	HandItems:
+	[
+		{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},
+		{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}
+	]
+	}
+
+-/-
+
+///	Warrior (Green)
+	summon ArmorStand -64.5 17.0 436.5 
+	{Tags:["RREntity","RRDisplayStand"],
+	DisabledSlots:2096896,
+	Marker:1,
+	NoGravity:1,
+	NoBasePlate:1,
+	ShowArms:1,
+	Small:0,
+	Invulnerable:1,
+	PersistenceRequired:1,
+	Invisible:0,
+	Rotation:[180f,0f],
+	Pose:{
+		Body:[0f,0f,0f],
+		Head:[0f,0f,0f],
+		LeftArm:[0f,20f,0f],
+		RightArm:[-50f,0f,0f],
+		LeftLeg:[0f,0f,-5f],
+		RightLeg:[0f,0f,5f]
+		},
+	ArmorItems:
+	[
+		{id:chainmail_boots,Count:1},
+		{id:chainmail_leggings,Count:1},
+		{id:iron_chestplate,Count:1},
+		{id:iron_helmet,Count:1}
+	],
+	HandItems:
+	[
+		{id:iron_sword,Count:1b},
+		{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}
+	]
+	}
+*/
+
+
+///	will be parsed as the following
+summon ArmorStand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[90f,0f],Pose:{Body:[0f,0f,0f],Head:[5f,0f,0f],LeftArm:[40f,0f,0f],RightArm:[-50f,0f,0f],LeftLeg:[-40f,0f,0f],RightLeg:[60f,0f,0f]},ArmorItems:[{},{},{},{id:wool,Count:1,Damage:5}],HandItems:[{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}]}
+
+summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
+```
+
+* Another option to skip lines is to put `;` at the end of a line to skip the current line
+* * Unlike the previous method, this will only be parsed once the GROUPs and MFUNCs are parsed
+* * This essentially reduces its purpose to support 'LOOP' to iterate through multiple numbers or elements while maintaining it to be on the same line
+* * Any whitespace to the right of all the lines except the first line will be removed (like always)
+**Example**
+```
+LOOP {1 10 + 1}:
+	IF {|0| = 1}:
+		say |0| ;
+	IF {|0| > 1}:
+		|0| ;
+		
+/// returns the following
+say 1 2 3 4 5 6 7 8 9 10
+```
+
+## Comments & Comment Blocks
+Obviously, comments are really useful. Here's how they're used:
+* All empty lines (including lines filled with only whitespace) will be removed while compiling
+* Comments (formatted by adding `//` in the beginning of a line) will be removed while compiling
+* * Comments cannot be put after the beginning of a line (eg. `say 2 // test comment` does not work)
+* Comment blocks (formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
+* * Similarly to comments, `//=` and `=//` must be placed at the beginning of a line for it to be detected. Putting any of those at an end of a line will render itself useless.
+
 # Primary Statements
 These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
 
+These primary statements can be further broken down into 3 groups: Variables (Array thru Unassign), Control flow (If thru Use) and Commands (Cond thru MFunc).
+
 ## Array
+The main purpose of arrays are to hold and store large amounts of information while being easy to access. So far, these arrays cannot be changed, they can only be deleted and added back.
+
 **Syntax (Regular)**
 ```
 ARRAY {[GLOBAL] [COORDS|TELE] <Name>}:
@@ -154,6 +281,8 @@ say Arr_Test[L]
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Define
+Definitions are mainly used to store information and/or shorten sequences of text that have to be repeatedly typed out.
+
 **Syntax**
 ```
 DEF [GLOBAL] [COORDS|TELE] <Name> <NULL|Literally_Anything>
@@ -170,6 +299,8 @@ summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Functions
+Functions are essentially a way of typing out 'copy/paste'. This part is the 'copy' end of the 'copy/paste'.
+
 **Syntax**
 ```
 FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
@@ -182,6 +313,8 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Function Calls
+Whenever functions are called, it just plops the block of code down according to the function name.
+
 **Syntax**
 ```
 CALL {Function_Name}
@@ -195,6 +328,8 @@ Another_Function
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Import
+This is similar to functions, as it copies and pastes whatever CCU file(s) you give it. Under the CCU library, it contains random functions, definitions and arrays that could be useful to use while programming.
+
 **Syntax**
 ```
 IMPORT {[LIBRARY|WITHIN] [*] [GROUPCOORDS (Currently unimplemented)] <File name or directory>}
@@ -202,6 +337,8 @@ IMPORT {[LIBRARY|WITHIN] [*] [GROUPCOORDS (Currently unimplemented)] <File name 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Options
+This is essentially the mini-config file for each specific document. It controls the command block layout, the file output and the default function path to write the mcfunction files.
+
 **Syntax**
 ```
 OPTIONS:
@@ -217,9 +354,11 @@ OPTIONS:
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Unassign
+This removes any given variable you give it.
+
 **Syntax**
 ```
-UNASSIGN {<ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
+UNASSIGN {[GLOBAL] <ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
 ```
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
