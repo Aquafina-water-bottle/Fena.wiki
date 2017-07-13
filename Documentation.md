@@ -46,6 +46,7 @@
 * **Other**
 * * Group Coordinates
 * * Number Precision
+* * Updating CCU
 
 # Primary Statements
 These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
