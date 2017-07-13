@@ -17,9 +17,9 @@
 * * [If](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#if)
 * * [Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)
 * * [Use](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#use)
-* * Group
-* * Conditional
-* * MFunc
+* * [Group](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group)
+* * [Conditional](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#conditional)
+* * [MFunc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mfunc)
 * **Secondary Statements**
 * * Calc
 * * Sin & Cos & Tan
@@ -436,18 +436,6 @@ USE {[BEG|END] [NOSPACE] <String>}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Conditional
-This is just to make the command blocks within it conditional command blocks.
-
-**Syntax**
-```
-COND:
-	command 1
-	command 2
-```
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
 ## Group
 This is the main method of organizing commands within command blocks. All commands that you want to put into a singular group should be encapsulated by this.
 
@@ -459,6 +447,18 @@ GROUP {[PULSE|CLOCK] [BLOCK <Block> [Data]] <Group Name>}:
 ```
 
 `BLOCK` is used to override `blockOption` within the `OPTIONS` encapsulation. For example, if you want to activate only 2 groups when put into the world, they can be set as redstone blocks.
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Conditional
+This is just to make the command blocks within it conditional command blocks. Obviously, this wouldn't work if it's found with `MFUNC`.
+
+**Syntax**
+```
+COND:
+	command 1
+	command 2
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
