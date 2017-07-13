@@ -1,10 +1,10 @@
 # WORK IN PROGRESS
 
 ### Table of Contents
-* **Formatting**
-* * General
-* * Skipping Lines
-* * Comments & Comment Blocks
+* [**Formatting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#formatting)
+* * [General](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#general)
+* * [Skipping Lines](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#skipping-lines)
+* * [Comments & Comment Blocks](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#comments--comment-blocks)
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
@@ -49,6 +49,7 @@
 
 # Formatting
 Similar to Python, this language is dependent on specific formatting. You can't just have everything on one line.
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## General
 For each primary statement that consists of more than one line, an additional tab space is required after it. To end the statement, remove the tab space and keep writing from then on.
@@ -56,6 +57,7 @@ Primary statements are formatted in one of the following three ways:
 1. 'NAME' proceeded with ':' (meaning no arguments are required)
 2. 'NAME' proceeded with '{Arguments}' (meaning it is a single line statement, and no additional tabulation is required)
 3. 'NAME' proceeded with '{Arguments}:' (meaning it is a multi line statement, and future tabulation is required)
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Skipping Lines
 Sometimes, commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to prevent that.
@@ -162,6 +164,7 @@ LOOP {1 10 + 1}:
 /// returns the following
 say 1 2 3 4 5 6 7 8 9 10
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Comments & Comment Blocks
 Obviously, comments are really useful. Here's how they're used:
@@ -170,11 +173,13 @@ Obviously, comments are really useful. Here's how they're used:
 * * Comments cannot be put after the beginning of a line (eg. `say 2 // test comment` does not work)
 * Comment blocks (formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
 * * Similarly to comments, `//=` and `=//` must be placed at the beginning of a line for it to be detected. Putting any of those at an end of a line will render itself useless.
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Primary Statements
 These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
 
 These primary statements can be further broken down into 3 groups: Variables (Array thru Unassign), Control flow (If thru Use) and Commands (Cond thru MFunc).
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Array
 The main purpose of arrays are to hold and store large amounts of information while being easy to access. So far, these arrays cannot be changed, they can only be deleted and added back.
