@@ -151,6 +151,7 @@ say Arr_Test[L][L]
 ///	Returns '1'
 say Arr_Test[L]
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Define
 **Syntax**
@@ -166,6 +167,7 @@ summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
 ///	turns to the following:
 summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Functions
 **Syntax**
@@ -177,6 +179,7 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 	go
 	here
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Function Calls
 **Syntax**
@@ -189,12 +192,14 @@ OR
 Function_Name
 Another_Function
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Import
 **Syntax**
 ```
 IMPORT {[LIBRARY|WITHIN] [*] [GROUPCOORDS (Currently unimplemented)] <File name or directory>}
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Options
 **Syntax**
@@ -209,12 +214,14 @@ OPTIONS:
 	[filePathFuncOption <Directory>]
 	[keepCoordsOption <true|false>]
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Unassign
 **Syntax**
 ```
 UNASSIGN {<ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
 ```
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 
 
