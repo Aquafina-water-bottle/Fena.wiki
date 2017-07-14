@@ -348,7 +348,7 @@ This is similar to functions, as it copies and pastes whatever CCU file(s) you g
 
 **Syntax**
 ```
-IMPORT {[LIBRARY|WITHIN] [*] [GETCOORDS (Currently unimplemented)] <File name or directory>}
+IMPORT {[LIBRARY|WITHIN] [GETDIR] [GETCOORDS (Currently unimplemented)] <File name or directory>}
 ```
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
