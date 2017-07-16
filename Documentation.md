@@ -24,6 +24,7 @@
 * **Secondary Statements**
 * * Calc
 * * Sin & Cos & Tan
+* * Converting between int and float
 * **Shared Characteristics for Variables**
 * * Parameters
 * * Coordinate Parameters
