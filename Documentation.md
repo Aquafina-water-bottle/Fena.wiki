@@ -223,8 +223,11 @@ Arr_Name[3]
 ///	Returns the entire array in a list format separated by ';'
 Arr_Name[S]
 	
-///	Returns the length of the array subtracted by one
+///	Returns the length of the array
 Arr_Name[L]
+	
+///	Returns the length of the array subtracted by one
+Arr_Name[-1]
 ```
 
 **Usage (2D)**
@@ -235,14 +238,20 @@ Arr_Name[3][4]
 ///	Returns 'Returns array #4 in a list format separated by ';'
 Arr_Name[3][S]
 
-///	Returns the length of the given array within the 2D array subtracted by one
+///	Returns the length of the given array within the 2D array
 Arr_Name[3][L]
+
+///	Returns the length of the given array within the 2D array subtracted by one
+Arr_Name[3][-1]
 
 ///	Returns the number of elements within all arrays
 Arr_Name[L][L]
 
-///	Returns the number of arrays within the 2D array subtracted by one
+///	Returns the number of arrays within the 2D array
 Arr_Name[L]
+
+///	Returns the number of arrays within the 2D array subtracted by one
+Arr_Name[-1]
 ```
 
 **Example**
@@ -262,7 +271,7 @@ say Arr_Name[3]
 ///	Gets '-62.43 14 421.6;-64.43 14 421.6;-66.43 14 421.6;-68.43 14 421.6;-68.4 14 415.6;-66.4 14 415.6;-64.4 14 415.6'
 say Arr_Name[S]
 
-///	Gets '6'
+///	Gets '7'
 say Arr_Name[L]
 
 
@@ -283,13 +292,13 @@ say Arr_Test[1][2]
 ///	Returns 'element1_1;;element1_3'
 say Arr_Test[1][S]
 
-///	Returns '2'
+///	Returns '3'
 say Arr_Test[0][L]
 
 ///	Returns '6'
 say Arr_Test[L][L]
 
-///	Returns '1'
+///	Returns '2'
 say Arr_Test[L]
 ```
 
