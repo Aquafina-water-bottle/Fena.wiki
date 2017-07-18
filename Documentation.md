@@ -24,10 +24,12 @@
 * **Secondary Statements**
 * * Calc
 * * Sin & Cos & Tan
-* * Converting between int and float
+* * Converting between int and double
 * **Shared Characteristics for Variables**
 * * Parameters
 * * Coordinate Parameters
+* * Visibility
+* * Activate
 * * Null
 * **Shortcuts**
 * * Execute Shortcuts
@@ -45,9 +47,10 @@
 * * selectorArray
 * * targetSelectorArray
 * **Other**
+* * Naming conventions
 * * Group Coordinates
 * * Number Precision
-* * Updating CCU
+
 
 # Formatting
 Similar to Python, this language is dependent on specific formatting. You can't just have everything on one line.
@@ -195,7 +198,7 @@ The main purpose of arrays are to hold and store large amounts of information wh
 
 **Syntax (Regular)**
 ```
-ARRAY {[GLOBAL] [COORDS|TELE] <Name>}:
+ARRAY {[GLOBAL] [COORDS|TELE] [ACTIVATE <Name>] <Name>}:
 	element 1
 	element 2
 	element 3
@@ -214,6 +217,10 @@ ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
 		element 6
 	}
 ```
+
+What 'GLOBAL' does: (hop to)
+What 'COORDS' does: (hop to)
+What 'ACTIVATE' does: (hop to)
 
 **Usage (Regular)**
 ```
@@ -312,6 +319,9 @@ Definitions are mainly used to store information and/or shorten sequences of tex
 DEF [GLOBAL] [COORDS|TELE] <Name> <NULL|Literally_Anything>
 ```
 
+What 'GLOBAL' does: (hop to)
+What 'COORDS' does: (hop to)
+
 **Example**
 ```
 DEF GLOBAL $Duration$ Duration:2147483647
@@ -336,6 +346,9 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 	here
 ```
 
+What 'GLOBAL' does: (hop to)
+What 'ACTIVATE' does: (hop to)
+
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Function Calls
@@ -344,12 +357,12 @@ Whenever functions are called, it just plops the block of code down according to
 **Syntax**
 ```
 CALL {Function_Name}
-CALL {Function_Name;Another_Function;[etc.]}
+CALL {Function_Name, Another_Function(Parameters;can;be;put;here), [etc.]}
 
 OR
 
 Function_Name
-Another_Function
+Another_Function(Any;number;of;parameters)
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
