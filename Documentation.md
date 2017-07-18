@@ -312,7 +312,10 @@ say Arr_Test[L]
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Split
-[Insert stuff here]
+**Syntax**
+```
+SPLIT {<Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -644,3 +647,8 @@ MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
 [Insert stuff here]
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+
+
+
+
