@@ -3,7 +3,7 @@
 ### Table of Contents
 * [**Formatting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#formatting)
 * * [General](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#general)
-* * [Skipping Lines](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#skipping-lines)
+* * [Combining Lines](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#combining-lines)
 * * [Comments & Comment Blocks](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#comments--comment-blocks)
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
@@ -53,27 +53,18 @@
 
 
 # Formatting
-Similar to Python, this language is dependent on specific formatting. You can't just have everything on one line.
+Some general information:
+* All empty lines (including lines filled with only whitespace) will be removed while compiling
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## General
-For each primary statement that consists of more than one line, an additional tab space is required after it. To end the statement, remove the tab space and keep writing from then on.
-Primary statements are formatted in one of the following three ways:
-1. 'NAME' proceeded with ':' (meaning no arguments are required)
-2. 'NAME' proceeded with '{Arguments}' (meaning it is a single line statement, and no additional tabulation is required)
-3. 'NAME' proceeded with '{Arguments}:' (meaning it is a multi line statement, and future tabulation is required)
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Skipping Lines
-Sometimes, commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to prevent that.
+## Combining Lines
+Sometimes, long commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to prevent that.
 * Anything between `/*` and `*/` will be parsed as one line.
-* * These must be put at the beginning of a line
-* * Anything to the right of these characters will be skipped while compiling, so the code must be between them.
-* * Any whitespace to the right of all the lines except the first line will be removed
-* * Instead of having to type `*/` and `/*` immediately if there are multiple long commands, `-/-` can be used instead.
-* * This will be immediately parsed as one line. Even if you put any primary statements such as 'LOOP {1 3 + 1}:' within it, that will be shoved into that singular line.
+* * These must be put at the beginning of a line, with or without tab spaces
+* * Anything white space to the right of each line after the first line will be removed
+* * `-/-` can be used in between the `/*` and `*/` encapsulation to start a new line
+* * This will be immediately parsed as one line. Any primary statements within it will be combined into that one line.
 
 **Example**
 ```
@@ -157,7 +148,18 @@ summon ArmorStand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],Disabled
 summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
 ```
 
-* Another option to skip lines is to put `;` at the end of a line to skip the current line
+* If you want to just combine a few lines, you can put `\` at the end of a line to combine the current line with the future line
+* * Similarly to the previous one, this parses immediately
+**Example**
+```
+@e[type=ArmorStand,MMStand,MMgn>=1,MMgl=0,MMgc=3] tellraw @a[$SA$] \
+		{"text":"","extra"[{"text":"Warning: ","color":"red","bold":"true"},{"text":"Please use guess 3.","color":"gold"}]}
+
+///	will be parsed as the following
+@e[type=ArmorStand,MMStand,MMgn>=1,MMgl=0,MMgc=3] tellraw @a[$SA$] {"text":"","extra"[{"text":"Warning: ","color":"red","bold":"true"},{"text":"Please use guess 3.","color":"gold"}]}
+```
+
+* Another option to combine lines is to put `;` at the end of a line to skip the current line
 * * Unlike the previous method, this will only be parsed once the GROUPs and MFUNCs are parsed
 * * This essentially reduces its purpose to support 'LOOP' to iterate through multiple numbers or elements while maintaining it to be on the same line
 * * Any whitespace to the right of all the lines except the first line will be removed (like always)
@@ -178,7 +180,6 @@ say 1 2 3 4 5 6 7 8 9 10
 
 ## Comments & Comment Blocks
 Obviously, comments are really useful. Here's how they're used:
-* All empty lines (including lines filled with only whitespace) will be removed while compiling
 * Comments (formatted by adding `//` in the beginning of a line) will be removed while compiling
 * * Comments cannot be put after the beginning of a line (eg. `say 2 // test comment` does not work)
 * Comment blocks (formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
