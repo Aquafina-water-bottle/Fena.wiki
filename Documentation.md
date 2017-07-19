@@ -8,7 +8,7 @@
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
-* * Split
+* * [Split](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#split)
 * * [Define](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#define)
 * * [Functions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#functions)
 * * [Function Calls](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-calls)
@@ -24,7 +24,7 @@
 * [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
 * * [calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
 * * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
-* * [Converting between int and double]()
+* * [Converting between int and double](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int-and-double)
 * [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
 * * [Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#parameters)
 * * [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
