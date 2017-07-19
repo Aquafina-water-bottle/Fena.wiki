@@ -21,35 +21,35 @@
 * * [Group](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group)
 * * [Conditional](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#conditional)
 * * [MFunc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mfunc)
-* **Secondary Statements**
-* * Calc
-* * Sin & Cos & Tan
-* * Converting between int and double
-* **Shared Characteristics for Variables**
-* * Parameters
-* * Coordinate Parameters
-* * Visibility
-* * Activate
-* * Null
-* **Shortcuts**
-* * Execute Shortcuts
-* * Function Shortcuts
-* * Scoreboard Shortcuts
-* * Selector Shortcuts
-* **Config**
-* * importLibraryPath
-* * preventServerKick
-* * serverPlugins & serverOverrideArray
-* * groupSuffixPulse & groupSuffixRepeating
-* * RCON (rconEnable, rconFunction, etc.)
-* * minecraftCommandsArray
-* * blockArray
-* * selectorArray
-* * targetSelectorArray
-* **Other**
-* * Naming conventions
-* * Group Coordinates
-* * Number Precision
+* [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
+* * [calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
+* * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
+* * [Converting between int and double]()
+* [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
+* * [Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#parameters)
+* * [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
+* * [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+* * [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
+* * [Null](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#null)
+* [**Shortcuts**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shortcuts)
+* * [Execute Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#execute-shortcuts)
+* * [Function Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-shortcuts)
+* * [Scoreboard Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#scoreboard-shortcuts)
+* * [Selector Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selector-shortcuts)
+* [**Config**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
+* * [importLibraryPath](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#importlibrarypath)
+* * [preventServerKick](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#preventserverkick)
+* * [serverPlugins & serverOverrideArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#serverplugins-and-serveroverridearray)
+* * [groupSuffixPulse & groupSuffixRepeating](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#groupsuffixpulse--groupsuffixrepeating)
+* * [RCON (rconEnable, rconFunction, etc.)](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#rcon-rconenable-rconfunction-etc)
+* * [minecraftCommandsArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#minecraftcommandsarray)
+* * [blockArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#blockarray)
+* * [selectorArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selectorarray)
+* * [targetSelectorArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#targetselectorarray)
+* [**Other**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#other)
+* * [Naming conventions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#naming-conventions)
+* * [Group Coordinates](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group-coordinates)
+* * [Number Precision](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-precision)
 
 
 # Formatting
@@ -523,6 +523,11 @@ MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+## Int and Double
+[Insert stuff here]
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
 # Shared Characteristics for Variables
 [Insert stuff here]
 
@@ -647,8 +652,3 @@ MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
 [Insert stuff here]
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-
-
-
-
