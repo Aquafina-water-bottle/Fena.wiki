@@ -55,6 +55,7 @@
 # Formatting
 Some general information:
 * All empty lines (including lines filled with only whitespace) will be removed while compiling
+* 
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -148,8 +149,9 @@ summon ArmorStand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],Disabled
 summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
 ```
 
-* If you want to just combine a few lines, you can put `\` at the end of a line to combine the current line with the future line
+* If you want to just combine just a few lines, you can put `\` at the end of a line to combine the current line with the future line
 * * Similarly to the previous one, this parses immediately
+
 **Example**
 ```
 @e[type=ArmorStand,MMStand,MMgn>=1,MMgl=0,MMgc=3] tellraw @a[$SA$] \
@@ -160,9 +162,9 @@ summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledS
 ```
 
 * Another option to combine lines is to put `;` at the end of a line to skip the current line
-* * Unlike the previous method, this will only be parsed once the GROUPs and MFUNCs are parsed
-* * This essentially reduces its purpose to support 'LOOP' to iterate through multiple numbers or elements while maintaining it to be on the same line
-* * Any whitespace to the right of all the lines except the first line will be removed (like always)
+* * Unlike the previous methods, this will only combine lines once after everything around it is parsed
+* * This essentially reduces its purpose to support 'LOOP' to iterate through multiple numbers / elements while keeping it on same line
+* * Anything white space to the right of each line after the first line will be removed (like always)
 
 **Example**
 ```
@@ -184,6 +186,9 @@ Obviously, comments are really useful. Here's how they're used:
 * * Comments cannot be put after the beginning of a line (eg. `say 2 // test comment` does not work)
 * Comment blocks (formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
 * * Similarly to comments, `//=` and `=//` must be placed at the beginning of a line for it to be detected. Putting any of those at an end of a line will render itself useless.
+
+> #### Note for NPP Users
+> There is syntax highlighting for comments, but the syntax highlighting is only activated with `///`. A special commment will be `//(comment)` and folding can be customly made by `//<` and `//>`.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -224,43 +229,20 @@ What 'COORDS' does: (hop to)
 What 'ACTIVATE' does: (hop to)
 
 **Usage (Regular)**
-```
-///	Gets the 4th element in a normal array
-Arr_Name[3]
-	
-///	Returns the entire array in a list format separated by ';'
-Arr_Name[S]
-	
-///	Returns the length of the array
-Arr_Name[L]
-	
-///	Returns the length of the array subtracted by one
-Arr_Name[-1]
-```
+
+* `Arr_Name[#]` gets element (# + 1) just like how a normal array works
+* `Arr_Name[S]` returns the entire array in a list format separated by ';'
+* `Arr_Name[L]` returns the length of the array
+* `Arr_Name[-1]` Returns the length of the array subtracted by one
 
 **Usage (2D)**
-```
-///	Gets the 5th element in the 4th array
-Arr_Name[3][4]
-
-///	Returns 'Returns array #4 in a list format separated by ';'
-Arr_Name[3][S]
-
-///	Returns the length of the given array within the 2D array
-Arr_Name[3][L]
-
-///	Returns the length of the given array within the 2D array subtracted by one
-Arr_Name[3][-1]
-
-///	Returns the number of elements within all arrays
-Arr_Name[L][L]
-
-///	Returns the number of arrays within the 2D array
-Arr_Name[L]
-
-///	Returns the number of arrays within the 2D array subtracted by one
-Arr_Name[-1]
-```
+* `Arr_Name[#][#]` gets element (2nd # + 1) in array (# + 1)
+* `Arr_Name[3][S]` returns array (# + 1) in a list format separated by ';'
+* `Arr_Name[3][L]` returns the length of the array (# + 1)
+* `Arr_Name[3][-1]` returns the length of the array (# + 1) subtracted by one
+* `Arr_Name[L][L]` returns the number of elements within all arrays
+* `Arr_Name[L]` returns the number of arrays within the 2D array
+* `Arr_Name[-1]` returns the number of arrays within the 2D array subtracted by one
 
 **Example**
 ```
