@@ -327,7 +327,9 @@ DEF GLOBAL $Duration$ Duration:2147483647
 DEF $FirstNum$ 3
 DEF $SecondNum$ 5
 DEF $AnItemTag$ ench:[{id:0,lvl:$FirstNum$},{id:1,lvl:$SecondNum$}]
-summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]} /// returns with 'summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}'
+
+/// returns with 'summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}'
+summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
 say $AnotherInt$ /// ench:[{id:0,lvl:3},{id:1,lvl:5}]
 ```
 
@@ -664,43 +666,49 @@ This is a list of words that can be strung at the end of a group name to set it 
 
 ## RCON Options
 ### rconEnable
-[Insert stuff here]
+This just says whether RCON will be used at all or not. If this is set to false, all RCON options won't be taken into account.
 
 ### rconDouble
-[Insert stuff here]
+Because I have no idea how to detect packet loss, this would set the command block twice in case anything doesn't send. Note that the initial and final commands won't be sent twice.
 
 ### rconIP
-[Insert stuff here]
+Specify the RCON IP here (look under the server console when the server starts). Normally, it's `127.0.0.1` or `0.0.0.0` (as localhost)
 
 ### rconPort
-[Insert stuff here]
+Specify the RCON port number here (this is set under server.properties. The default should be '25575')
 
 ### rconPassword
-[Insert stuff here]
+Specify the rcon password here (this is a custom password set under server.properties)
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## MC Options
+* This section is mostly to make commands work with any version past 1.10. Change the following as necessary.
+* General vanilla copy/pastas for each version:
+* * **1.10**: (LINK)
+* * **1.11**: (LINK)
+* * **1.12**: (LINK)
+
 ### mcVersion
-[Insert stuff here]
+This is to ensure that the combiner commands are up to date with the proper minecraft version. Set this to `1` for 1.10.x, `2` for 1.11.x or `3` for 1.12.x.
 
 ### minecraftCommandsArray
-[Insert stuff here]
+This is the full list of minecraft commands. If there is a command that isn't in here that is used in a plugin, add it here to prevent activating any unwanted command shortcuts. To easily get the full list of commands, type /[tab], get the log and remove spaces
 
-### minecraftCommandsExceptionArray
-[Insert stuff here]
+### minecraftCommandsExceptionArray (INCOMPLETE)
+Normally this will be the array for when there is a command that takes another command as an argument, but I'll add this later lol
 
 ### serverOverrideArray
-[Insert stuff here]
+This is to specify the list of commands that must have "minecraft:" right before it. This will only be used if `serverPlugins` is set to true.
 
 ### blockArray
-[Insert stuff here]
+This is to specify the full list of blocks avaliable in minecraft so the execute detect shortcut can properly work. Just like before, you can get the full list of blocks by typing ./setblock ~ ~ ~ [tab], going to the log file, removing 'minecraft:' and spaces, and finally copy/paste.
 
 ### selectorArray
-[Insert stuff here]
+This is to list out all the avaliable selectors.
 
 ### targetSelectorArray
-[Insert stuff here]
+This is the full list of selector variables that isn't score_name and score_name_min. If any new target selector variables ever gets added, put it here to prevent it being used as a selector shortcut for scores.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
