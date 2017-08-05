@@ -3,8 +3,9 @@
 ### Table of Contents
 * [**Formatting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#formatting)
 * * [General](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#general)
-* * [Combining Lines](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#combining-lines)
 * * [Comments & Comment Blocks](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#comments--comment-blocks)
+* * [Escaping](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#escaping)
+* * [Combining Lines](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#combining-lines)
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
@@ -19,8 +20,11 @@
 * * [Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)
 * * [Use](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#use)
 * * [Group](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group)
+* * [Initialize & Finalize](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#initialize--finalize)
 * * [Conditional](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#conditional)
 * * [MFunc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mfunc)
+* * [Print](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#print)
+* * [Exit](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#exit)
 * [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
 * * [calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
 * * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
@@ -37,15 +41,9 @@
 * * [Scoreboard Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#scoreboard-shortcuts)
 * * [Selector Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selector-shortcuts)
 * [**Config**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
-* * [importLibraryPath](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#importlibrarypath)
-* * [preventServerKick](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#preventserverkick)
-* * [serverPlugins & serverOverrideArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#serverplugins-and-serveroverridearray)
-* * [groupSuffixPulse & groupSuffixRepeating](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#groupsuffixpulse--groupsuffixrepeating)
-* * [RCON (rconEnable, rconFunction, etc.)](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#rcon-rconenable-rconfunction-etc)
-* * [minecraftCommandsArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#minecraftcommandsarray)
-* * [blockArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#blockarray)
-* * [selectorArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selectorarray)
-* * [targetSelectorArray](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#targetselectorarray)
+* * [CCU Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#ccu-options)
+* * [RCON Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#rcon-options)
+* * [MC Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mc-options)
 * [**Other**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#other)
 * * [Naming conventions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#naming-conventions)
 * * [Group Coordinates](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group-coordinates)
@@ -54,16 +52,54 @@
 
 # Formatting
 Some general information:
+* The general formatting will be similar to python (aka this is mostly tab space and line dependent)
 * All empty lines (including lines filled with only whitespace) will be removed while compiling
-* 
+* All whitespace to the right of each line will be removed
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Comments & Comment Blocks
+Obviously, comments are really useful. Here's how they're used:
+* Comments are anything past `//`, and this can be placed anywhere
+* Comment blocks, formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
+* * These must be put at the beginning of a line (ignoring whitespace)
+* * Anything to the right of `//=` and `=//` will be also removed
+
+**Example**
+```
+// say this is a comment
+say this is a proper command // yet this is a comment
+//= This
+is a comment block
+=// This is also removed
+yet this is not removed
+```
+
+> #### Note for NPP Users
+> There is syntax highlighting for comments, but the syntax highlighting is only activated with `///`. A special commment will be `//(comment)` and folding can be customly made by `//<` and `//>`.
+> The reason why most, if not all comments in this documentation are with three backslashes are so they can activate that syntax highlighting if copied and pasted in NPP.
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Escaping
+Escaping can be used anywhere. It's used for if you don't want literally anything to do whatever its orginal function was.
+* Anything between \` will be escaped
+
+**Example**
+```
+`//` not a comment
+this will not `\`
+combine any line
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Combining Lines
-Sometimes, long commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to prevent that.
-* Anything between `/*` and `*/` will be parsed as one line.
-* * These must be put at the beginning of a line, with or without tab spaces
-* * Anything white space to the right of each line after the first line will be removed
+Sometimes, long commands such as 'tellraw' and 'summon' can take up too much horizontal space. Luckily, there's a way to spread everything out horizontally.
+* Anything between `/*` and `*/` will be parsed as one line. (excluding comments)
+* * These must be put at the beginning of a line (ignoring whitespace)
+* * Any white space to the left of each line after the first line will be removed
+* * Any white space to the right of each line after the first line will be combined
 * * `-/-` can be used in between the `/*` and `*/` encapsulation to start a new line
 * * This will be immediately parsed as one line. Any primary statements within it will be combined into that one line.
 
@@ -89,20 +125,15 @@ Sometimes, long commands such as 'tellraw' and 'summon' can take up too much hor
 		RightArm:[-50f,0f,0f],
 		LeftLeg:[-40f,0f,0f],
 		RightLeg:[60f,0f,0f]
-		},
-	ArmorItems:
-	[
+	},ArmorItems:[
 		{},
 		{},
 		{},
 		{id:wool,Count:1,Damage:5}
-	],
-	HandItems:
-	[
+	],HandItems:[
 		{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},
 		{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}
-	]
-	}
+	]}
 
 -/-
 
@@ -126,24 +157,19 @@ Sometimes, long commands such as 'tellraw' and 'summon' can take up too much hor
 		RightArm:[-50f,0f,0f],
 		LeftLeg:[0f,0f,-5f],
 		RightLeg:[0f,0f,5f]
-		},
-	ArmorItems:
-	[
+	},ArmorItems:[
 		{id:chainmail_boots,Count:1},
 		{id:chainmail_leggings,Count:1},
 		{id:iron_chestplate,Count:1},
 		{id:iron_helmet,Count:1}
-	],
-	HandItems:
-	[
+	],HandItems:[
 		{id:iron_sword,Count:1b},
 		{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}
-	]
-	}
+	]}
 */
 
 
-///	will be parsed as the following
+///	will be parsed as the following (notice how all tab spaces after the first line are removed)
 summon ArmorStand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[90f,0f],Pose:{Body:[0f,0f,0f],Head:[5f,0f,0f],LeftArm:[40f,0f,0f],RightArm:[-50f,0f,0f],LeftLeg:[-40f,0f,0f],RightLeg:[60f,0f,0f]},ArmorItems:[{},{},{},{id:wool,Count:1,Damage:5}],HandItems:[{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}]}
 
 summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
@@ -180,22 +206,8 @@ say 1 2 3 4 5 6 7 8 9 10
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Comments & Comment Blocks
-Obviously, comments are really useful. Here's how they're used:
-* Comments (formatted by adding `//` in the beginning of a line) will be removed while compiling
-* * Comments cannot be put after the beginning of a line (eg. `say 2 // test comment` does not work)
-* Comment blocks (formatted by putting lines of code between `//=` and `=//`) will be removed while compiling
-* * Similarly to comments, `//=` and `=//` must be placed at the beginning of a line for it to be detected. Putting any of those at an end of a line will render itself useless.
-
-> #### Note for NPP Users
-> There is syntax highlighting for comments, but the syntax highlighting is only activated with `///`. A special commment will be `//(comment)` and folding can be customly made by `//<` and `//>`.
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
 # Primary Statements
-These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning optional arguments can be switched around, but the following shows the recommended order of said arguments.
-
-These primary statements can be further broken down into 3 groups: Variables (Array thru Unassign), Control flow (If thru Use) and Commands (Cond thru MFunc).
+These are the statements that have to be used at the beginning of a line, like `DEF` and `ARRAY`. Similar to how Minecraft displays their command usage, anything within `<` and `>` will be required and anything within `[` and `]` will be optional. Generally, the beginning keywords can be switched around, but the following shows the recommended order of said keywords.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -225,7 +237,7 @@ ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
 ```
 
 What 'GLOBAL' does: (hop to)
-What 'COORDS' does: (hop to)
+What 'COORDS and TELE' does: (hop to)
 What 'ACTIVATE' does: (hop to)
 
 **Usage (Regular)**
@@ -254,16 +266,12 @@ ARRAY {COORDS Arr_Name}:
 	-68.4 14 415.6
 	-66.4 14 415.6
 	-64.4 14 415.6
-	
-///	Gets '-68.43 14 421.6'
-say Arr_Name[3]
 
 ///	Gets '-62.43 14 421.6;-64.43 14 421.6;-66.43 14 421.6;-68.43 14 421.6;-68.4 14 415.6;-66.4 14 415.6;-64.4 14 415.6'
 say Arr_Name[S]
-
-///	Gets '7'
-say Arr_Name[L]
-
+	
+say Arr_Name[3] /// Gets '-68.43 14 421.6'
+say Arr_Name[L] /// Gets '7'
 
 ARRAY {GLOBAL Arr_Test}:
 	{
@@ -276,56 +284,57 @@ ARRAY {GLOBAL Arr_Test}:
 		element1_3
 	}
 
-///	Gets 'element1_3'
-say Arr_Test[1][2]
-
-///	Returns 'element1_1;;element1_3'
-say Arr_Test[1][S]
-
-///	Returns '3'
-say Arr_Test[0][L]
-
-///	Returns '6'
-say Arr_Test[L][L]
-
-///	Returns '2'
-say Arr_Test[L]
+say Arr_Test[1][2] /// Gets 'element1_3'
+say Arr_Test[1][S] /// Returns 'element1_1;;element1_3'
+say Arr_Test[0][L] /// Returns '3'
+say Arr_Test[L][L] /// Returns '6'
+say Arr_Test[L] /// Returns '2'
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Split
+This splits the given string around matches of the given Split_Strings and creates an array with the given array name.
 **Syntax**
 ```
-SPLIT {<Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
+SPLIT {[GLOBAL] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
+```
+
+**Example**
+```
+SPLIT {GLOBAL Array_Name This is a random string} { } {d}
+say Array_Name[S] /// will return with 'This;is;a;ran;om;string'
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Define
-Definitions are mainly used to store information and/or shorten sequences of text that have to be repeatedly typed out.
+Definitions are mainly used to store information and/or shorten sequences of text that have to be repeatedly typed out. They can be thought of as a written "find / replace."
 
 **Syntax**
 ```
-DEF [GLOBAL] [COORDS|TELE] <Name> <NULL|Literally_Anything>
+DEF [GLOBAL] [COORDS|TELE] <Name> <Literally_Anything>
 ```
 
+* Definitions will be parsed literally everywhere except when used at `UNASSIGN` and the definition name name for `DEF`.
+* * This means definitions can be inside definitions
 What 'GLOBAL' does: (hop to)
-What 'COORDS' does: (hop to)
+What 'COORDS' and 'TELE' does: (hop to)
 
 **Example**
 ```
 DEF GLOBAL $Duration$ Duration:2147483647
-summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]}
-
-///	returns to the following:
-summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}
+DEF $FirstNum$ 3
+DEF $SecondNum$ 5
+DEF $AnItemTag$ ench:[{id:0,lvl:$FirstNum$},{id:1,lvl:$SecondNum$}]
+summon area_effect_cloud ~ ~ ~ {$Duration$,Tags:["RREntity","RRTimer"]} /// returns with 'summon area_effect_cloud ~ ~ ~ {Duration:2147483647,Tags:["RREntity","RRTimer"]}'
+say $AnotherInt$ /// ench:[{id:0,lvl:3},{id:1,lvl:5}]
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Functions
-Functions are essentially a way of typing out 'copy/paste'. This part is the 'copy' end of the 'copy/paste'.
+Functions are essentially a way of typing out 'copy/paste' to a block of code. This is the 'copy' part.
 
 **Syntax**
 ```
@@ -348,23 +357,34 @@ Whenever functions are called, it just plops the block of code down according to
 **Syntax**
 ```
 CALL {Function_Name}
-CALL {Function_Name, Another_Function(Parameters;can;be;put;here), [etc.]}
-
-OR
-
+CALL {Function_Name(Any;number;of;parameters)}
 Function_Name
-Another_Function(Any;number;of;parameters)
+Function_Name(Any;number;of;parameters)
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Import
-This is similar to functions, as it copies and pastes whatever CCU file(s) you give it. Under the CCU library, it contains random functions, definitions and arrays that could be useful to use while programming.
+This is similar to functions, as it copies and pastes any .ccu file or _dat.txt you give it. The CCU library contains various functions, definitions and arrays that could be useful to use while programming.
 
 **Syntax**
 ```
-IMPORT {[LIBRARY|WITHIN] [GETDIR] [GETCOORDS (Currently unimplemented)] <File name or directory>}
+IMPORT {[LIBRARY|WITHIN] [GETDIR] [GETCOORDS] <File name or directory>}
 ```
+
+* `LIBRARY` is a shortcut to get to the CCU library without specifying the actual file path
+* * Normally, the path set as default to the CCU Library folder, but it can be customized under the config file (hop to)
+* `WITHIN` is a shortcut for getting files at the location of the file being compiled
+* * If nothing is found, looks up the file one folder up the file. If that isn't found, it will result in an error
+* Without using `LIBRARY` or `WITHIN`, there must be a direct path specified to the given folder
+* * It is highly encouraged to use LIBRARY or WITHIN to make it easier to use when transfering documents to a new computer
+* `GETDIR` specifies that the path is a directory
+* * Any files inside the directory (including inside directories found in the directory) will be detected by the import
+* `GETCOORDS` is a special import that imports coordinates of each group for a given .ccu file
+* * These can be called back by `File_Name.Grp_Name`
+* `LIBRARY` with `GETDIR` does not need any arguments because this means that the entire library will be imported
+* `WITHIN` with `GETDIR` also does not need any arguments, because this would directly check all the files at the location of the compiled file and one folder above it
+
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Options
@@ -398,8 +418,10 @@ OPTIONS:
 * * Defaults to `true`
 * `filePathFuncOption` is the file path to where all the mcfunction files will be stored from this document
 * * Defaults to `null`
-* `keepCoordsOption` is useless at the moment and might get removed so that's that
-* * Defaults to `who cares`
+* `parseChangesOption` is an option for parsing small changes to command block groups
+* * If set to true, it will only put changed commands inside the compiler, effectively making it easier to get the command blocks into minecraft if you don't have RCON or 1.12 functions
+* * This is note completely foolproof. It is possible for large enough changes so that groups interfere, so use this wisely (aka only a few small changes)
+* * Defaults to `false`
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -467,6 +489,25 @@ GROUP {[PULSE|CLOCK] [BLOCK <Block> [Data]] <Group Name>}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+## Initialize & Finalize
+Commands stated inside these will not turn into command blocks, but rather ran as is and then deleted. `INITIALIZE` does this at the beginning of the command chain while `FINALIZE` does this at the end.
+A default command within INITIALIZE when groups are used will be the beginning fill command(s) to fill the background with air.
+Default commands within FINALIZE when groups are used will be the individual setblock commands for each group.
+
+**Syntax**
+```
+INITIALIZE:
+	say command 1
+	say command 2
+	
+FINALIZE:
+	say command 3
+	say command 4
+	
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
 ## Conditional
 This is just to make the command blocks within it conditional command blocks. Obviously, this wouldn't work if it's found with `MFUNC`.
 
@@ -490,6 +531,32 @@ MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
 ```
 
 `BRANCH` is used to give this a visual organization look, as any `MFUNC` statement within the `MFUNC BRANCH` statement will also have the file path added to the back of the file name. If there are more `BRANCH` statements within it, all preceeding file paths will be added to the back of the file name.
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Print
+This is used for outputting any message you want in the console. Keep in mind any array calls and definitions will be parsed in the message.
+
+**Syntax**
+```
+PRINT [Message]
+```
+
+Example: `PRINT [Royal Rumble] Parsing Classes` will output `[Royal Rumble] Parsing Classes`
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Exit
+This the exact same as PRINT, except it stops the program entirely. Literally nothing will be compiled because the program is stopped.
+
+**Syntax**
+```
+EXIT [Message]
+```
+
+Example: `EXIT This is an exit message` will output `EXIT:   This is an exit message`
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Secondary Statements
 [Insert stuff here]
@@ -571,47 +638,68 @@ MFUNC {[BRANCH <File Path>] <File name> [NickName]}:
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## importLibraryPath
+## CCU Options
+### regFilePath
+This is the file that gets compiled. This can be left blank if NPP is used with CCU_NPP.bat
+
+### globalFilePath
+This is the file that gets a copied version of the _combiner.txt, _cmd.txt and _parsed.txt. The actual file itself will contain the combiner commands while the file with _cmd and _parsed extensions will have their respective commands. If left blank, this defaults to global.txt under the CCU folder. This only exists to reduce the number of documents open at a given time.
+
+### globalFunctionFilePath
+This specifies a mcfunction file that contains all the commands found inside the _cmd.txt file.
+
+### importLibraryPath
+This is to specify a custom library file path. If left blank, the library path defaults to the CCU folder library.
+
+### preventServerKick
+This is primarily for if command combiners are being used in a server or not. If they are, set to true to prevent being kicked from copying and pasting a combiner command.
+
+### serverPlugins
+This is primarily for if commands are being used in a server with plugins that uses the same commands as some vanilla minecraft commands. If so, set to true.
+
+### groupSuffixPulse and groupSuffixRepeating
+This is a list of words that can be strung at the end of a group name to set it either as a CLOCK or PULSE type. For example, if "Pulse" is in groupSuffixPulse and a group name is called "Grp_MainPulse", it will set the group to a pulse command block type. If it has the actual "CLOCK" or "PULSE", their respective keywords will take priority over the names of the groups.
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## RCON Options
+### rconEnable
+[Insert stuff here]
+
+### rconDouble
+[Insert stuff here]
+
+### rconIP
+[Insert stuff here]
+
+### rconPort
+[Insert stuff here]
+
+### rconPassword
 [Insert stuff here]
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## preventServerKick
+## MC Options
+### mcVersion
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## serverPlugins and serverOverrideArray
+### minecraftCommandsArray
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## groupSuffixPulse & groupSuffixRepeating
+### minecraftCommandsExceptionArray
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## RCON (rconEnable, rconFunction, etc.)
+### serverOverrideArray
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## minecraftCommandsArray
+### blockArray
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## blockArray
+### selectorArray
 [Insert stuff here]
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## selectorArray
-[Insert stuff here]
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## targetSelectorArray
+### targetSelectorArray
 [Insert stuff here]
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
