@@ -16,7 +16,7 @@
 * * [Import](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#import)
 * * [Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#options)
 * * [Unassign](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#unassign)
-* * [If](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#if)
+* * [If & Else & Elif](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#if--else--elif)
 * * [Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)
 * * [Use](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#use)
 * * [Group](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group)
@@ -26,9 +26,9 @@
 * * [Print](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#print)
 * * [Exit](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#exit)
 * [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
-* * [calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
+* * [Calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
+* * [Integers and Decimals](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int--dec)
 * * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
-* * [Converting between int and double](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int-and-double)
 * [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
 * * [Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#parameters)
 * * [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
@@ -48,6 +48,8 @@
 * * [Naming conventions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#naming-conventions)
 * * [Group Coordinates](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group-coordinates)
 * * [Number Precision](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-precision)
+* * [Limitations](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#limitations)
+* * [The Future of CCU](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#the-future-of-ccu)
 
 
 # Formatting
@@ -422,7 +424,7 @@ OPTIONS:
 * * Defaults to `null`
 * `parseChangesOption` is an option for parsing small changes to command block groups
 * * If set to true, it will only put changed commands inside the compiler, effectively making it easier to get the command blocks into minecraft if you don't have RCON or 1.12 functions
-* * This is note completely foolproof. It is possible for large enough changes so that groups interfere, so use this wisely (aka only a few small changes)
+* * This is not completely foolproof. It is possible for large enough changes so that groups interfere, so use this wisely (aka only a few small changes)
 * * Defaults to `false`
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -437,16 +439,46 @@ UNASSIGN {[GLOBAL] <ARRAY|DEF|FUNC> <Array_Name|Define_Name|Func_Name>}
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## If
-This allows for easy comparison between either strings or numbers. Note that anything within <Number> can be a calculation for another number. Imagine there's an imaginary `CALC()` encapsulating <Number>.
+## If & Else & Elif
+This is pretty much like how all if/else/elif statements work. Note that there is no support for AND or OR, so the IF statements must be encapsulated within each other. Note that there must be spaces between the numbers and the operators, just like all math calculations.
 
 **Syntax**
 ```
 IF {<String> < = | != > <String>}:
 	say code block when true
+	
 IF {<Number> < = | != | >= | <= | > | < > <Number>}:
-	say code block when true
+	say code block when returned as true
+ELIF {<Same syntax as IF>}:
+	say code block when returned as true if the previous IF statement returned false
+ELSE:
+	say code block if the previous ELIF statement returned false
+```
 
+**Example**
+```
+DEF $GetString$ random String
+IF {$GetString$ = not the correct string}:
+	say the if statement returned with true
+ELSE:
+	say the if statement returned with false
+	
+IF {3 != 5}:
+	say 3 != 5
+ELSE:
+	say 3 = 5
+
+LOOP {1 10 + 1}:
+	IF {|0| < 5}:
+		say |0| < 5
+	ELIF {|0| = 5}:
+		say |0| = 5
+	ELSE:
+		say |0| > 5
+	
+IF {(3 + 2) = 7 - 4 / 2}:
+	say (3 + 2) = 7 - 4 / 2 = CALC(3 + 2)
+	
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -463,6 +495,47 @@ LOOP {String1;String2;[etc..]}:
 	say |0|
 ```
 
+**Example**
+```
+LOOP {16 1 / 2}:
+///	Gives any number of pumpkins between 1 and 31
+	give @a[RRgi>=|0|] minecraft:pumpkin |0| 0
+	@a[RRgi>=|0|] RRgi - |0|
+	
+ARRAY {Arr_FibonacciLookup}:
+	0
+	1
+	1
+	2
+	3
+	5
+	8
+	13
+	21
+	34
+	55
+
+LOOP {Arr_FibonacciLookup[S]} {1 Arr_FibonacciLookup[L] + 1}:
+	say Element |1| of the Fibonacci sequence is |0|
+	
+LOOP {(8 % 2) (20 / 2 + 3.5) + (3 - 1)}:
+	say |0|
+	
+DEF $FibonacciLength$ 10
+LOOP {0 ($FibonacciLength$ - 1) + 1}:
+	IF {|0| = 0}:
+		DEF GLOBAL $Var1$ 0
+		DEF GLOBAL $CalcFib$ 0
+	IF {|0| = 1}:
+		DEF GLOBAL $Var2$ 1
+		DEF GLOBAL $CalcFib$ 1
+	IF {|0| > 1}:
+		DEF GLOBAL $CalcFib$ CALC($Var1$ + $Var2$)
+		DEF GLOBAL $Var1$ $Var2$
+		DEF GLOBAL $Var2$ $CalcFib$
+	say Calculating: Index |0| --> $CalcFib$
+```
+
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Use
@@ -473,6 +546,20 @@ Use adds a certain bit of text at the beginning or at the end of the given lines
 USE {[BEG|END] [NOSPACE] <String>}:
 	line 1
 	line 2
+```
+
+**Example**
+```
+USE {@e[type=ArmorStand,RRStand,RRti<=0,RRti2=2]}:
+	summon Zombie ~ ~ ~ {Tags:["RREntity","RRZombie"],DeathLootTable:"minecraft:empty"}
+	@a[m=2,RRpi=1] RRti + 1
+	
+USE {END 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}}:
+	USE {NOSPACE give @a leather_}:
+		helmet
+		chestplate
+		leggings
+		boots
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -561,22 +648,68 @@ Example: `EXIT This is an exit message` will output `EXIT:   This is an exit mes
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Secondary Statements
-[Insert stuff here]
+Secondary statements can be put pretty much anywhere, meaning they are not restricted by having to be at the beginning of a line.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Calc
-[Insert stuff here]
+Pretty much any basic math calculation should work here. Just like all math, everything except brackets must be separated by spaces. Avaliable operators are `%`, `^`, (`*`, `/`,) (`+`, `-`) that said order. Note that CALC is not required in places where math is already done (such as arguments for LOOP and IF)
+**Syntax**
+```
+CALC(<Any math operation or number>)
+```
+
+**Example**
+```
+say CALC(3 + 2) is equal to CALC(1 + 4) and CALC(12 % 7)
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Integers & Decimals
+If decimal places aren't specified in the numbers, the result will be without decimals, aka an integers. This might be useful in some cases, but in cases where decimal precision is required, putting a decimal place anywhere should properly change the number.
+**Example**
+```
+say CALC(3 + (1.0 / 3)) /// returns with 'say 3.33333333333333'
+say CALC(3.0 + CALC(1 / 3)) /// returns with 'say 3.33333333333333'
+say CALC(3 + 10.0 / 3) /// returns with 'say 6.33333333333333'
+say CALC(3.0 + 10 / 3) /// returns with 'say 6.33333333333333'
+say CALC(3 + 10 / 3) /// returns with 'say 6' (rounded from 6.33)
+say CALC(3 + 11 / 3) /// returns with 'say 7' (rounded from 6.66)
+```
+
+There are options to convert between integers and decimals in case you have no control on how the input will be structured.
+**Syntax**
+```
+INT(<Any math operation or number>)
+DEC(<Any math operation or number>)
+```
+
+**Example**
+```
+say CALC(3 + DEC(1 / 3)) /// returns with 'say 3.33333333333333'
+say DEC(3 + (1 / 3)) /// returns with 'say 3.33333333333333'
+say INT(3.0 + DEC(10 / 3)) /// returns with 'say 6' (rounded from 6.33)
+say INT(3.0 + 10.0 / 3.0) /// returns with 'say 6' (rounded from 6.33)
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Sin & Cos & Tan
-[Insert stuff here]
+This is your basic trigonometry functions, working with degrees only.
+**Syntax**
+```
+SIN(<Any math operation or number>)
+COS(<Any math operation or number>)
+TAN(<Any math operation or number>)
+```
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Int and Double
-[Insert stuff here]
+**Example**
+```
+say SIN(30.0) = CALC(1.0 / 2) = 1/2
+say COS(30.0) = CALC(3 ^ (0.5) / 2) = sqrt(3)/2
+say TAN(30.0) = CALC(1 / (3 ^ 0.5)) = 1/sqrt(3)
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -729,5 +862,41 @@ This is the full list of selector variables that isn't score_name and score_name
 
 ## Number Precision
 [Insert stuff here]
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Notepad++ Formatting
+[Insert stuff here]
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Limitations
+Just like any actual language, limitations to the language are to be expected. In this case, there are plenty.
+* CCU doesn't compile. I know, I lied :(
+* * This makes the actual processing much slower. Normally, programs will take well under 10 seconds to fully process, but programs that have to go through tens of thousands of numbers in a given `LOOP` will probably take a few minutes, aka a few minutes that could be better spent not waiting.
+* Repeated math calculations could result in an overflow error
+* * Take the Fibonacci sequence example back when we discussed `LOOP` (hop to). Put the line `PRINT $CalcFib$` right after the line `say Calculating: Index |0| --> $CalcFib$` (with the same number of tab spaces) and you can see an insane number of `CALC(1 + 0)`s everywhere
+* * This is because `CALC` is only parsed once everything around it has been parsed
+* There is little to no support for string manipulation or some basic control statements.
+* * Statements such as while, break and continue are not supported, leaving out some key features of most languages
+* Errors are confusing to work with
+* * Errors can very well be during mid-processing, where the line might be changed around before being displayed in the error
+* * Also, it does not show the line number
+* I'm pretty much done with this project
+* * Since this is now fully released, I will not be working on this program much other than bug fixing and updating it to work with 1.13 whenever the snapshots come out.
+* * I worked on this for over a month straight with even more hours put into it in the background and I seriously need to work on stuff like learning how to write minecraft plugins,  programming better, EGO events, and most importantly, real life crap
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## The Future of CCU
+If I ever get the time to work on this (which is probably next summer at this rate), expect the following:
+* A complete overhaul of the technical aspects of the program
+* * There are so many things I want to change, many of which are relating to the internal structure of the program. This includes better javadocs and comments, proper utilization of objects to store information, using regex more often, etc.
+* Proper control flow statements (`WHILE`, `CONTINUE`, `BREAK`)
+* Proper string manipulation (`REPLACE`, `REPLACEREGEX`, `SUBSTRING`, `INDEXOF`, `LASTINDEXOF`, `SPLIT` with more arguments (regex and max number))
+* Rework how errors are shown (Featuring an entire sub-package dedicated to errors and error detection)
+* Improved math calculator and math in variables
+* IF statements with `AND` and `OR`
+* Changing most keywords to use flags to make typing faster
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
