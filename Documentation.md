@@ -1,4 +1,4 @@
-# WORK IN PROGRESS
+# CCU Documentation
 
 ### Table of Contents
 * [**Formatting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#formatting)
