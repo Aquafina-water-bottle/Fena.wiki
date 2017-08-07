@@ -24,27 +24,32 @@
 * * [MFunc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mfunc)
 * * [Print](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#print)
 * * [Exit](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#exit)
+
 * [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
 * * [Calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
 * * [Integers and Decimals](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int--dec)
 * * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
+
 * [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
 * * [Number Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-parameters)
 * * [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
 * * [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 * * [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
-* * [Null](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#null)
+
 * [**Shortcuts**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shortcuts)
 * * [Selector Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selector-shortcuts)
 * * [Execute Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#execute-shortcuts)
 * * [Scoreboard Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#scoreboard-shortcuts)
 * * [Function Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-shortcuts)
+
 * [**Config**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
 * * [CCU Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#ccu-options)
 * * [RCON Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#rcon-options)
 * * [MC Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mc-options)
+
 * [**Troubleshooting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
 * * [Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#ccu-options)
+
 * [**Other**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#other)
 * * [Naming conventions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#naming-conventions)
 * * [Group Coordinates](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group-coordinates)
@@ -239,9 +244,11 @@ ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
 	}
 ```
 
-What 'GLOBAL' does: (hop to)
-What 'COORDS and TELE' does: (hop to)
-What 'ACTIVATE' does: (hop to)
+What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+
+What 'COORDS' and TELE' does: [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
+
+What 'ACTIVATE' does: [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
 
 **Usage (Regular)**
 
@@ -321,8 +328,10 @@ DEF [GLOBAL] [COORDS|TELE] <Name> <Literally_Anything>
 
 * Definitions will be parsed literally everywhere except when used at `UNASSIGN` and the definition name name for `DEF`.
 * * This means definitions can be inside definitions
-What 'GLOBAL' does: (hop to)
-What 'COORDS' and 'TELE' does: (hop to)
+
+What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+
+What 'COORDS' and 'TELE' does: [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
 
 **Example**
 ```
@@ -351,9 +360,9 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 	here
 ```
 
-What 'GLOBAL' does: (hop to)
+What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 
-What 'ACTIVATE' does: (hop to)
+What 'ACTIVATE' does: [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
 
 Whenever functions are called, it just plops the block of code down according to the function name.
 
@@ -400,7 +409,7 @@ IMPORT {[LIBRARY|WITHIN] [GETDIR] [GETCOORDS] <File name or directory>}
 ```
 
 * `LIBRARY` is a shortcut to get to the CCU library without specifying the actual file path
-* * Normally, the path set as default to the CCU Library folder, but it can be customized under the config file (hop to)
+* * Normally, the path set as default to the CCU Library folder, but it can be customized under the config file [importLibraryPath](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#importLibraryPath)
 * `WITHIN` is a shortcut for getting files at the location of the file being compiled
 * * If nothing is found, looks up the file one folder up the file. If that isn't found, it will result in an error
 * Without using `LIBRARY` or `WITHIN`, there must be a direct path specified to the given folder
@@ -522,7 +531,7 @@ ELSE:
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Loop
-This is essentially a for loop, either iterating through a list of strings or a set of numbers. This uses the number parameter system, which is further explained here: (hop to)
+This is essentially a for loop, either iterating through a list of strings or a set of numbers. This uses the number parameter system, which is further explained here: [Number Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-parameters)
 
 **Syntax**
 ```
@@ -814,7 +823,7 @@ FUNC {Func_Foobar}:
 Func_Foobar(10;11;12)
 ```
 
-Even if there are additional parameters that aren't used, they will simply be ignored. If there are no parameters for a definition or a function, the second number still increments the more outside it is.
+Even if there are additional parameters that aren't used, they will simply be ignored. If there are no parameters for a definition or a function, the second number still increments the further outside it is. Additional tab spaces for primary statements such as IF or COND do not increment the second number.
 
 **Example**
 ```
@@ -845,6 +854,28 @@ FUNC {Func_Outside4}:
 		Func_Outside2(abc)
 	Func_Outside3() /// Empty brackets are the equivilant as no brackets
 Func_Outside4(one;two;three;four;five)
+
+
+//= Results in the following:
+	say Sadly, 2 != 5
+	say 3 = 3
+	say 5 = 5
+	10 != 3 although 5 = 5
+=//
+FUNC {Func_TestingIf_Out2}:
+	IF {|0| = 5}:
+		FUNC {Func_TestingIf_Out1}:
+			IF {|0| = 3}:
+				say |0| = 3
+				say |0;1| = 5 /// notice how the if statements do not increment the second number
+			ELSE:
+				|0| != 3 although |0;1| = 5
+		Func_TestingIf_Out1(3)
+		Func_TestingIf_Out1(10)
+	ELSE:
+		say Sadly, |0| != 5
+Func_TestingIf_Out2(2)
+Func_TestingIf_Out2(5)
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -881,7 +912,59 @@ summon area_effect_cloud $TeleCoords$[x, y, z] {Rotation:[$TeleCoords$[ry]f, $Te
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Visibility
-[Insert stuff here]
+For all variables (**definitions**, **functions**, and **arrays**), whether the variables exist or not is based off of their visbility. If the variable is stated in a more encapsulated state with more tab spaces compared to when it is called, it will not work. This can be circumvented by adding `GLOBAL` to the beginning of the variable statement.
+
+If you make a variable that is the exact same name as another variable but it is more encapsulated, it will create a new variable that can only be used in that more encapsulated state.
+
+**Example**
+```
+FUNC {Func_TestingVisibility}:
+	IF {|0| = 23}:
+		DEF $Def_1$ 23 has been found
+		DEF GLOBAL $Def_2$ 23 has been found globally /// will be defined globally
+		
+		say $Def_1$
+		say $Def_2$
+		
+	say $Def_1$ /// will not work as a definition
+	say $Def_2$
+	
+Func_TestingVisibility(23)
+	
+FUNC {Func_TestingRepeatedDefinitions}:
+	DEF $SameDef$ This is the first definition.
+	IF {|0| = 5}:
+		DEF $SameDef$ This is the second definition.
+		say $SameDef$ /// will output the second definition
+	
+	say $SameDef$ /// will output the first definition
+	
+say $SameDef$ /// will not work
+
+Func_TestingRepeatedDefinitions(5)
+
+DEF GLOBAL $UnassignMe$ This is the global definition
+FUNC {Func_UsingUnassignProperly}:
+	say $UnassignMe$ /// will result in the global definition
+	
+	DEF $UnassignMe$ This is the encapsulated definition
+///	will result in the encapsulated definition
+///	this is because the definitions always prefers the more encapsulated definition
+	say $UnassignMe$
+	
+///	only the global version of $UnassignMe$ is removed
+///	therefore, this should result in the encapsulated definition only
+	UNASSIGN {GLOBAL DEF $UnassignMe$}
+	say $UnassignMe$
+	
+///	Now this will remove the encapsulated $UnassignMe$
+	UNASSIGN {DEF $UnassignMe$}
+	say $UnassignMe$
+	
+say $UnassignMe$ /// will result in the global definition because nothing in the function is processed without it being called
+Func_UsingUnassignProperly()
+say $UnassignMe$ /// this global definition now will not work
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -1084,8 +1167,6 @@ In case things go awry, look no further to whatever this section is. Feel free t
 # Other
 This is the section to put all the things I couldn't fit into pretty much anything else.
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
 ## Naming conventions
 There are plenty of naming conventions, generally for reasons such as syntax highlighting and remembering what function everything has.
 * Most definitions should be enclosed with `$`
@@ -1105,7 +1186,7 @@ There are plenty of naming conventions, generally for reasons such as syntax hig
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Group Coordinates
-Coordinates for each group can be specified using the group name itself. They are subject to the same coordinate parameters as any definition or array call with the type `COORDS`, and further reading on that can be done here: (hop to). Any command within a group can also call its own group by using `GSELF`.
+Coordinates for each group can be specified using the group name itself. They are subject to the same coordinate parameters as any definition or array call with the type `COORDS`, and further reading on that can be done here: [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters). Any command within a group can also call its own group by using `GSELF`.
 
 If the group name is called inside a fill or clone command, it will get the coordinates of the entire group. Otherwise, it will just be the coordinates to the default block of the group.
 
@@ -1144,7 +1225,7 @@ Just like any actual language, limitations to the language are to be expected. I
 * CCU doesn't compile. I know, I lied :(
 * * This makes the actual processing much slower. Normally, programs will take well under 10 seconds to fully process, but programs that have to go through tens of thousands of numbers in a given `LOOP` will probably take a few minutes, aka a few minutes that could be better spent not waiting.
 * Repeated math calculations could result in an overflow error
-* * Take the Fibonacci sequence example back when we discussed `LOOP` (hop to). Put the line `PRINT $CalcFib$` right after the line `say Calculating: Index |0| --> $CalcFib$` (with the same number of tab spaces) and you can see an insane number of `CALC(1 + 0)`s everywhere
+* * Take the Fibonacci sequence example back when we discussed `LOOP` ([Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)). Put the line `PRINT $CalcFib$` right after the line `say Calculating: Index |0| --> $CalcFib$` (with the same number of tab spaces) and you can see an insane number of `CALC(1 + 0)`s everywhere
 * * This is because `CALC` is only parsed once everything around it has been parsed
 * There is little to no support for string manipulation or some basic control statements.
 * * Statements such as while, break and continue are not supported, leaving out some key features of most languages
