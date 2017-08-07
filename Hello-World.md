@@ -7,10 +7,11 @@ This page is intended to introduce the very fundamentals of CCU.
 * [Running CCU](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#running-ccu)
 * [Basic Troubleshooting](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#basic-troubleshooting)
 
-## Notepad++ vs Sublime
-I have no idea how to use Sublime, but what I do know is that there's a Notepad++ (NPP) language file named 'CCU.xml' that you can import into NPP. To do that, do the following:
+## Notepad++
+I have no idea how to use pretty much any other text editor other than Notepad++ (NPP), but what I do know is that there's a NPP language file named 'CCU.xml' that you can import into NPP. To do that, do the following:
 ```
 Language --> Define your language... --> Import... --> [Select CCU.xml]
+Exit out --> Define your language... --> Click on CCU at the very bottom
 ```
 
 ## Making the CCU File
