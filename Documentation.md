@@ -305,6 +305,7 @@ say Arr_Test[L] /// Returns '2'
 
 ## Split
 This splits the given string around matches of the given Split_Strings and creates an array with the given array name.
+
 **Syntax**
 ```
 SPLIT {[GLOBAL] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
@@ -743,6 +744,7 @@ say CALC(3 + 11 / 3) /// returns with 'say 7' (rounded from 6.66)
 ```
 
 There are options to convert between integers and decimals in case you have no control on how the input will be structured.
+
 **Syntax**
 ```
 INT(<Any math operation or number>)
@@ -881,7 +883,7 @@ Func_TestingIf_Out2(5)
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Coordinate Parameters
-For **definitions** and **arrays*, `COORDS` and `TELE` make it possible for additional arguments to be put onto the coordinates. Similarly to how regular parameters work, coordinate parameters are put right after the definition. Instead of round brackets, square brackets are used, and instead of semicolons, commas are used and any amount of space can be between the colons.
+For **definitions** and **arrays**, `COORDS` and `TELE` make it possible for additional arguments to be put onto the coordinates. Similarly to how regular parameters work, coordinate parameters are put right after the definition. Instead of round brackets, square brackets are used, and instead of semicolons, commas are used and any amount of space can be between the colons.
 
 If they are specified as `COORDS`, the coordinates will be referred to as `x`, `y`, and `z` for the first three and `2x`, `2y` and `2z` for the last three.
 
@@ -969,7 +971,25 @@ say $UnassignMe$ /// this global definition now will not work
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Activate
-[Insert stuff here]
+With **arrays** and **functions**, all this does is put the function name stated after `ACTIVATE` to the end of array or function statement.
+
+**Example**
+```
+FUNC {Func_Random}:
+	Func_TestingActivate()
+	say $ActivateDefinition$
+	
+FUNC {ACTIVATE Func_Random Func_TestingActivate}: /// puts 'Func_Random' at the end
+	DEF $ActivateDefinition$ This is a proper definition now
+
+//= The following is exactly the same as the above 'Func_TestingActivate' function
+FUNC {Func_TestingActivate}:
+	DEF $ActivateDefinition$ This is a proper definition now
+Func_Random
+=//
+
+Func_TestingActivate() /// results in 'say This is a proper definition now'
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
