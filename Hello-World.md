@@ -1,7 +1,7 @@
 This page is intended to introduce the very fundamentals of CCU.
 
 ### Table of Contents
-* [Notepad++ vs Sublime](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#notepad-vs-sublime)
+* [Notepad++](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#notepad-vs-sublime)
 * [Making the CCU File](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#making-the-ccu-file)
 * [Config File](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#config-file)
 * [Running CCU](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Hello-World#running-ccu)
