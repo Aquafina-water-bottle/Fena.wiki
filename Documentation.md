@@ -11,8 +11,7 @@
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
 * * [Split](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#split)
 * * [Define](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#define)
-* * [Functions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#functions)
-* * [Function Calls](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-calls)
+* * [Functions & Function Calls](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#functions--function-calls)
 * * [Import](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#import)
 * * [Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#options)
 * * [Unassign](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#unassign)
@@ -30,20 +29,22 @@
 * * [Integers and Decimals](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int--dec)
 * * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
 * [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
-* * [Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#parameters)
+* * [Number Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-parameters)
 * * [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
 * * [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 * * [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
 * * [Null](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#null)
 * [**Shortcuts**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shortcuts)
-* * [Execute Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#execute-shortcuts)
-* * [Function Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-shortcuts)
-* * [Scoreboard Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#scoreboard-shortcuts)
 * * [Selector Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#selector-shortcuts)
+* * [Execute Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#execute-shortcuts)
+* * [Scoreboard Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#scoreboard-shortcuts)
+* * [Function Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#function-shortcuts)
 * [**Config**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
 * * [CCU Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#ccu-options)
 * * [RCON Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#rcon-options)
 * * [MC Options](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#mc-options)
+* [**Troubleshooting**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#config)
+* * [Shortcuts](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#ccu-options)
 * [**Other**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#other)
 * * [Naming conventions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#naming-conventions)
 * * [Group Coordinates](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#group-coordinates)
@@ -78,7 +79,7 @@ yet this is not removed
 ```
 
 > #### Note for NPP Users
-> There is syntax highlighting for comments, but the syntax highlighting is only activated with `///`. A special commment will be `//(comment)` and folding can be customly made by `//<` and `//>`.
+> There is special syntax highlighting for comments, but the syntax highlighting is only activated with `///`. 
 > The reason why most, if not all comments in this documentation are with three backslashes are so they can activate that syntax highlighting if copied and pasted in NPP.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -109,7 +110,7 @@ Sometimes, long commands such as 'tellraw' and 'summon' can take up too much hor
 ```
 /*
 ///	Stealth (Green)
-	summon ArmorStand -58.6 17.75 433.5 
+	summon armor_stand -58.6 17.75 433.5 
 	{Tags:["RREntity","RRDisplayStand"],
 	DisabledSlots:2096896,
 	NoGravity:1,
@@ -140,7 +141,7 @@ Sometimes, long commands such as 'tellraw' and 'summon' can take up too much hor
 -/-
 
 ///	Warrior (Green)
-	summon ArmorStand -64.5 17.0 436.5 
+	summon armor_stand -64.5 17.0 436.5 
 	{Tags:["RREntity","RRDisplayStand"],
 	DisabledSlots:2096896,
 	Marker:1,
@@ -172,9 +173,9 @@ Sometimes, long commands such as 'tellraw' and 'summon' can take up too much hor
 
 
 ///	will be parsed as the following (notice how all tab spaces after the first line are removed)
-summon ArmorStand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[90f,0f],Pose:{Body:[0f,0f,0f],Head:[5f,0f,0f],LeftArm:[40f,0f,0f],RightArm:[-50f,0f,0f],LeftLeg:[-40f,0f,0f],RightLeg:[60f,0f,0f]},ArmorItems:[{},{},{},{id:wool,Count:1,Damage:5}],HandItems:[{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}]}
+summon armor_stand -58.6 17.75 433.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[90f,0f],Pose:{Body:[0f,0f,0f],Head:[5f,0f,0f],LeftArm:[40f,0f,0f],RightArm:[-50f,0f,0f],LeftLeg:[-40f,0f,0f],RightLeg:[60f,0f,0f]},ArmorItems:[{},{},{},{id:wool,Count:1,Damage:5}],HandItems:[{id:redstone_block,Count:1b,tag:{ench:[{id:0,lvl:1}]}},{id:firework_charge,Count:1,tag:{ench:[{id:0,lvl:1}]}}]}
 
-summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
+summon armor_stand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledSlots:2096896,Marker:1,NoGravity:1,NoBasePlate:1,ShowArms:1,Small:0,Invulnerable:1,PersistenceRequired:1,Invisible:0,Rotation:[180f,0f],Pose:{Body:[0f,0f,0f],Head:[0f,0f,0f],LeftArm:[0f,20f,0f],RightArm:[-50f,0f,0f],LeftLeg:[0f,0f,-5f],RightLeg:[0f,0f,5f]},ArmorItems:[{id:chainmail_boots,Count:1},{id:chainmail_leggings,Count:1},{id:iron_chestplate,Count:1},{id:iron_helmet,Count:1}],HandItems:[{id:iron_sword,Count:1b},{id:shield,Count:1,tag:{BlockEntityTag:{Patterns:[],Base:10}},Damage:10s}]}
 ```
 
 * If you want to just combine just a few lines, you can put `\` at the end of a line to combine the current line with the future line
@@ -182,7 +183,7 @@ summon ArmorStand -64.5 17.0 436.5 {Tags:["RREntity","RRDisplayStand"],DisabledS
 
 **Example**
 ```
-@e[type=ArmorStand,MMStand,MMgn>=1,MMgl=0,MMgc=3] tellraw @a[$SA$] \
+@e[type=armor_stand,MMStand,MMgn>=1,MMgl=0,MMgc=3] tellraw @a[$SA$] \
 		{"text":"","extra"[{"text":"Warning: ","color":"red","bold":"true"},{"text":"Please use guess 3.","color":"gold"}]}
 
 ///	will be parsed as the following
@@ -337,7 +338,7 @@ say $AnotherInt$ /// ench:[{id:0,lvl:3},{id:1,lvl:5}]
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Functions
+## Functions & Function Calls
 Functions are essentially a way of typing out 'copy/paste' to a block of code. This is the 'copy' part.
 
 **Syntax**
@@ -351,19 +352,41 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 ```
 
 What 'GLOBAL' does: (hop to)
+
 What 'ACTIVATE' does: (hop to)
 
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Function Calls
 Whenever functions are called, it just plops the block of code down according to the function name.
 
 **Syntax**
 ```
 CALL {Function_Name}
+CALL {Function_Name()}
 CALL {Function_Name(Any;number;of;parameters)}
 Function_Name
+Function_Name()
 Function_Name(Any;number;of;parameters)
+```
+
+What parameters are: (hope to)
+
+**Example**
+```
+//= Results in the following:
+	$InsideFunc$
+	say code
+	say block
+	say this only works after the function is called
+=//
+
+/// The DEF is only processed after the function is called because all the FUNC does is copy
+FUNC {Func_ThisIsAFunction}:
+	say code
+	say block
+	DEF GLOBAL $InsideFunc$ say this only works after the function is called
+	
+$InsideFunc$ /// Should stay as the definition
+Func_ThisIsAFunction() /// Calls the function here
+$InsideFunc$ /// Should change to the say command
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -461,12 +484,26 @@ DEF $GetString$ random String
 IF {$GetString$ = not the correct string}:
 	say the if statement returned with true
 ELSE:
-	say the if statement returned with false
+	say the if statement returned with false /// should return with this
 	
 IF {3 != 5}:
-	say 3 != 5
+	say 3 != 5 /// should return with this
 ELSE:
 	say 3 = 5
+
+///	Loops through numbers 1-10 and compares it to the number 5
+//= Results in the following:
+	say 1 < 5
+	say 2 < 5
+	say 3 < 5
+	say 4 < 5
+	say 5 = 5
+	say 6 > 5
+	say 7 > 5
+	say 8 > 5
+	say 9 > 5
+	say 10 > 5
+=//
 
 LOOP {1 10 + 1}:
 	IF {|0| < 5}:
@@ -477,14 +514,15 @@ LOOP {1 10 + 1}:
 		say |0| > 5
 	
 IF {(3 + 2) = 7 - 4 / 2}:
-	say (3 + 2) = 7 - 4 / 2 = CALC(3 + 2)
-	
+	say (3 + 2) = 7 - 4 / 2 = 5 /// should return this because all math equals to 5
+ELSE:
+	say math was not true
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Loop
-This is essentially a for loop, either iterating through a list of strings or a set of numbers.
+This is essentially a for loop, either iterating through a list of strings or a set of numbers. This uses the number parameter system, which is further explained here: (hop to)
 
 **Syntax**
 ```
@@ -534,6 +572,10 @@ LOOP {0 ($FibonacciLength$ - 1) + 1}:
 		DEF GLOBAL $Var1$ $Var2$
 		DEF GLOBAL $Var2$ $CalcFib$
 	say Calculating: Index |0| --> $CalcFib$
+	
+LOOP {1 3 + 1}:
+	LOOP {A;B}:
+		say |0| is the letter while |0;1| is the number
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -550,10 +592,22 @@ USE {[BEG|END] [NOSPACE] <String>}:
 
 **Example**
 ```
-USE {@e[type=ArmorStand,RRStand,RRti<=0,RRti2=2]}:
-	summon Zombie ~ ~ ~ {Tags:["RREntity","RRZombie"],DeathLootTable:"minecraft:empty"}
-	@a[m=2,RRpi=1] RRti + 1
+//= Results in the following:
+	execute @e[type=ArmorStand,tag=RRStand] ~ ~ ~ summon zombie ~ ~ ~ {Tags:["RREntity","RRZombie"],DeathLootTable:"minecraft:empty"}
+	execute @e[type=ArmorStand,tag=RRStand] ~ ~ ~ scoreboard players add @a[m=2] RRti 1
+=//
+
+USE {execute @e[type=ArmorStand,tag=RRStand] ~ ~ ~}:
+	summon zombie ~ ~ ~ {Tags:["RREntity","RRZombie"],DeathLootTable:"minecraft:empty"}
+	scoreboard players add @a[m=2] RRti 1
 	
+//= Results in the following:
+	give @a leather_helmet 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}
+	give @a leather_chestplate 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}
+	give @a leather_leggings 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}
+	give @a leather_boots 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}
+=//
+
 USE {END 1 0 {HideFlags:127,ench:[{id:0,lvl:1}]}}:
 	USE {NOSPACE give @a leather_}:
 		helmet
@@ -592,7 +646,6 @@ INITIALIZE:
 FINALIZE:
 	say command 3
 	say command 4
-	
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -654,6 +707,7 @@ Secondary statements can be put pretty much anywhere, meaning they are not restr
 
 ## Calc
 Pretty much any basic math calculation should work here. Just like all math, everything except brackets must be separated by spaces. Avaliable operators are `%`, `^`, (`*`, `/`,) (`+`, `-`) that said order. Note that CALC is not required in places where math is already done (such as arguments for LOOP and IF)
+
 **Syntax**
 ```
 CALC(<Any math operation or number>)
@@ -668,6 +722,7 @@ say CALC(3 + 2) is equal to CALC(1 + 4) and CALC(12 % 7)
 
 ## Integers & Decimals
 If decimal places aren't specified in the numbers, the result will be without decimals, aka an integers. This might be useful in some cases, but in cases where decimal precision is required, putting a decimal place anywhere should properly change the number.
+
 **Example**
 ```
 say CALC(3 + (1.0 / 3)) /// returns with 'say 3.33333333333333'
@@ -697,6 +752,7 @@ say INT(3.0 + 10.0 / 3.0) /// returns with 'say 6' (rounded from 6.33)
 
 ## Sin & Cos & Tan
 This is your basic trigonometry functions, working with degrees only.
+
 **Syntax**
 ```
 SIN(<Any math operation or number>)
@@ -714,17 +770,113 @@ say TAN(30.0) = CALC(1 / (3 ^ 0.5)) = 1/sqrt(3)
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Shared Characteristics for Variables
-[Insert stuff here]
+Definitions, functions and arrays generally have some commonalities, which are listed below.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Parameters
-[Insert stuff here]
+## Number Parameters
+For **functions** and **definitions**, parameters can be put right after their names by putting brackets at the end of the name. Each parameter must be separated by a semicolon. Recalling parameters are what the number parameters are. They are either formatted as `|Number|` or `|Number;SecondNumber|`, where the first number represents the place of the parameter while the second number represents how far above the current range it is.
+
+**Example**
+```
+///	Results in 'say Param1 Param2 Param3'
+DEF $Definition$ say |0| |1| |2|
+$Definition$(Param1;Param2;Param3)
+
+//=	Results in the following:
+	say Param1
+	say Param2
+	say Param3
+=//
+FUNC {Func_Name}:
+	say |0|
+	say |1|
+	say |2|
+	
+Func_Name(Param1;Param2;Param3)
+
+//=	Results in the following:
+	say 10
+	say 11
+	say 12
+	The current param used by the definition is 3 while the second parameter in the function above is 11
+=//
+
+FUNC {Func_Foobar}:
+	say |0|
+	say |1|
+	say |2|
+	
+	DEF $ParamTest$ The current param used by the definition is |0| while the second parameter in the function above is |1;1|
+	
+	$ParamTest$(3)
+
+Func_Foobar(10;11;12)
+```
+
+Even if there are additional parameters that aren't used, they will simply be ignored. If there are no parameters for a definition or a function, the second number still increments the more outside it is.
+
+**Example**
+```
+//= Results in the following:
+	say four
+	this function
+	has no parameters
+	say abc
+	say the most outside 4th parameter is four
+	however this function has parameters
+	First is (a_number) and second is () while the Func_Outside2 parameter is abc
+	First is (spaces ) and second is ( between semicolons matter) while the Func_Outside2 parameter is abc
+=//
+FUNC {Func_Outside4}:
+	say |3| |5|
+	FUNC {Func_Outside3}:
+		this function
+		has no parameters
+		
+		FUNC {Func_Outside2}:
+			say |0|
+			say the most outside 4th parameter is |3;2|
+			however this function has parameters
+			DEF $Def_Outside1$ First is (|0|) and second is (|1|) while the Func_Outside2 parameter is |0;1|
+			$Def_Outside1$(a_number) /// The correct number of parameters aren't required
+			$Def_Outside1$(spaces ; between semicolons matter)
+			
+		Func_Outside2(abc)
+	Func_Outside3() /// Empty brackets are the equivilant as no brackets
+Func_Outside4(one;two;three;four;five)
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Coordinate Parameters
-[Insert stuff here]
+For **definitions** and **arrays*, `COORDS` and `TELE` make it possible for additional arguments to be put onto the coordinates. Similarly to how regular parameters work, coordinate parameters are put right after the definition. Instead of round brackets, square brackets are used, and instead of semicolons, commas are used and any amount of space can be between the colons.
+
+If they are specified as `COORDS`, the coordinates will be referred to as `x`, `y`, and `z` for the first three and `2x`, `2y` and `2z` for the last three.
+
+If they are specified as `TELE`, the coordinates will be referred to as `x`, `y`, `z`, `ry`, and `rx`.
+
+**Example**
+```
+DEF COORDS $Coords$ 20 31 6
+say $Coords$[x, y, z] /// the full unchanged coordinates '20 31 6'
+say $Coords$[x + 2, y - 3, z + 1] /// the coordinates with math '22 28 7'
+say $Coords$[y - 5, x - 2, x + 6 + (2 * x)] /// the paramaters can be any combination of x, y and z '26 18 66'
+
+ARRAY {COORDS Arr_Coords}:
+	1 20 -7
+	~-5 ~10 ~5
+	569 23 -653 580 31 -647
+	
+LOOP {0 Arr_Coords[-1] + 1}:
+	Arr_Coords[|0|][x + 5, y + 5, z + 5] /// Relative coordinates can have the same math done with them
+	
+/// Accessing all coordinates in the last element of the array
+Arr_Coords[2][x, y, z, 2x, 2y, 2z]
+
+DEF TELE $TeleCoords$ 473 8 -27 -90 15
+summon area_effect_cloud $TeleCoords$[x, y, z] {Rotation:[$TeleCoords$[ry]f, $TeleCoords$[rx]f],Duration:10}
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -738,38 +890,109 @@ say TAN(30.0) = CALC(1 / (3 ^ 0.5)) = 1/sqrt(3)
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Null
-[Insert stuff here]
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
 # Shortcuts
-[Insert stuff here]
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Execute Shortcuts
-[Insert stuff here]
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Function Shortcuts
-[Insert stuff here]
-
-[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
-
-## Scoreboard Shortcuts
-[Insert stuff here]
+What separates this language from many others is the ability to do command shortcuts to make commands more legible and easier to write. It pretty much borrows the exact same system as CBP, but with a few additions to for scoreboard shortcuts.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Selector Shortcuts
+The only avaliable selector shortcuts are related to scores and tags.
+
+**Syntax**
+```
+@a[name>=1] --> @a[score_name_min=1]
+@a[name<=1] --> @a[score_name=1]
+@a[name=1] --> @a[score_name_min=1,score_name=1]
+@a[name>1] --> @a[score_name_min=0]
+@a[name<1] --> @a[score_name=2]
+@a[name>=1<=6] --> @a[score_name_min=1,score_name=6]
+@a[name>1<6] --> @a[score_name_min=2,score_name=5]
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Execute Shortcuts
+For the most part, having to type 'execute' and the following '~ ~ ~' just takes up screen space and are unnecessarily long. Here's shortcuts for that.
+
+**Syntax**
+```
+[execute] <Selector> [coordinates] <command>
+[execute] <Selector> [coordinates] [block [data] [coordinates]] <command>
+[execute] <Selector> [coordinates] detect [coordinates] <block> [data] <command>
+```
+
+**Example**
+```
+///	Recommended (as these are the shortest way)
+@a ~ ~1 ~ say test /// execute @a ~ ~1 ~ say test
+@a say test /// execute @a ~ ~ ~ say test
+@a stonebrick 0 ~ ~1 ~ say test /// execute @a ~ ~ ~ detect ~ ~1 ~ stonebrick 0 say test
+@a stonebrick ~ ~1 ~ say test /// execute @a ~ ~ ~ detect ~ ~1 ~ stonebrick * say test
+@a stonebrick 0 say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a stonebrick say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick * say test
+
+///	Not recommended (due to having irrelevant coordinates and using 'detect')
+@a ~ ~ ~ say test /// execute @a ~ ~ ~ say test
+@a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a ~ ~ ~ detect stonebrick 0 say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a detect ~ ~ ~ stonebrick 0 say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a detect stonebrick 0 say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a stonebrick 0 ~ ~ ~ say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick 0 say test
+@a stonebrick ~ ~ ~ say test /// execute @a ~ ~ ~ detect ~ ~ ~ stonebrick * say test
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Scoreboard Shortcuts
+Scoreboard shortcuts are here to prevent the user from having to type out the entire scoreboard command because it will just become tedious after a while. These scoreboard shortcuts are supported for scoreboard teams and scoreboard players, while there are plenty of library entries in `utils.ccu` for additional definitions and functions for scoreboard objectives and scoreboard teams installation.
+
+**Syntax**
+```
+scoreboard players add: <Player> <Objective> + <Int> [Data Tag]
+scoreboard players remove: <Player> <Objective> - <Int> [Data Tag]
+scoreboard players set: <Player> <Objective> = <Int> [Data Tag]
+scoreboard players test: <Player> <Objective> ? <Min Int> [Max Int]
+scoreboard players reset: <Player> reset <Objective>
+scoreboard players enable: <Player> enable <Objective>
+
+scoreboard players tag (add): <Player> + <Tag> [Data Tag]
+scoreboard players tag (remove): <Player> - <Tag> [Data Tag]
+
+scoreboard teams join: J> <Team> <Player> [Player 2] [Etc...]
+scoreboard teams leave: L> <Player> [Player 2] [Etc...]
+scoreboard teams empty: E> <Team>
+```
+
+**Example**
+```
 [Insert stuff here]
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Function Shortcuts
+The only shortcuts there are for functions so far are the usage of nicknames in replacement of the function path.
+
+**Example**
+```
+OPTIONS:
+	filePathFuncOption C:\Users\Austin\Documents\Austin\powder game code\eGO\Server Stuff\1.12\world\data\functions\custom
+	
+	
+//= Will return with:
+[Insert stuff here]
+=//
+
+MFUNC {init MFunc_Init}:
+	say this is a function
+	@a[m=2] RRti + 1
+	function MFunc_Init if @a[m=2,RRti<=10]
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 # Config
-[Insert stuff here]
+Below is the explanation of the config file named `CCU.ini`, normally found in the original CCU folder.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -845,28 +1068,74 @@ This is the full list of selector variables that isn't score_name and score_name
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+# Troubleshooting
+In case things go awry, look no further to whatever this section is. Feel free to contact me in github by posting an issue if this section doesn't cover your problem.
+
+## Shortcuts
+* Execute and scoreboard shortcuts will NOT work in tellraw messages, books, signs, or anything else that has clickEvents.
+* If there is a custom command that isn't vanilla, add it in the config file under the array `minecraftCommandsArray`. If the command takes another command as an argument, put it under `minecraftCommandsExceptionArray`
+* If an execute detect shortcut doesn't seem to be working properly, make sure the block is properly named, If you are 100% sure the block is properly named, put that block name in the config file under the array `blockArray`
+* If something is becoming a score even though it's a proper selector target variable, add it to the config file under the array `targetSelectorArray`
+
+## 
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
 # Other
-[Insert stuff here]
+This is the section to put all the things I couldn't fit into pretty much anything else.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Naming conventions
-[Insert stuff here]
+There are plenty of naming conventions, generally for reasons such as syntax highlighting and remembering what function everything has.
+* Most definitions should be enclosed with `$`
+* * Dollar signs are pretty much never used in anything, and dollar signs prevent accidental mismatching of definitions.
+* * Example if you were to make definitions as 'activate' and 'deactivate'. The 'activate' definition might take over the 'deactivate' definition, and this can be avoided if they were instead named as '$activate$' and '$deactivate$'.
+* * Otherwise, definitions in libraries will start with `CCU_`
+* Function names should start with `Func_`
+* * Otherwise, functions in libraries will start with `CCU.`
+* Array names should start with `Arr_`
+* * Otherwise, arrays used for scorebaord objectives and scoreboard teams should start with `Obj_`  and `Team_` respectively
+* All direct coordinates should be put into arrays or definitions
+* * This is to remember what each pair of coordinates actually mean instead of them being a random set of numbers
+* * This is also to make it easier to move coordinates all at once if necessary
+* All group names should start with `Grp_` and all mcfunction nicknames should start with `MFunc_`
+* Any additions to the library where a function or array is required as an arbitrary argument should have said function / array named `ARGS`
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Group Coordinates
-[Insert stuff here]
+Coordinates for each group can be specified using the group name itself. They are subject to the same coordinate parameters as any definition or array call with the type `COORDS`, and further reading on that can be done here: (hop to). Any command within a group can also call its own group by using `GSELF`.
+
+If the group name is called inside a fill or clone command, it will get the coordinates of the entire group. Otherwise, it will just be the coordinates to the default block of the group.
+
+**Example**
+```
+GROUP {Grp_GroupName}:
+	setblock Grp_GroupName air 0
+	setblock GSELF air 0 /// virtually the same as above
+	clone GSELF ~ ~20 ~ /// clones the group to 20 blocks above itself
+	
+GROUP {Grp_SecondGroup}:
+	setblock Grp_GroupName redstone_block 0 /// activates Grp_GroupName
+	say GSELF[x, y, z, 2x, 2y, 2z] /// can get the full coordinates of the group
+	say Grp_SecondGroup[x, y, z, 2x, 2y, 2z] /// virtually the same as above
+```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Number Precision
-[Insert stuff here]
+All math is either calculated with doubles (decimal) or longs (integer). Any number with a decimal point is generally rounded to the 11th number, while the integers are in the range of -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807. I'd assume no one will go past this number for real applications, and if you do, good luck with that.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Notepad++ Formatting
-[Insert stuff here]
+There are additional features for formatting if you're using the CCU.xml file under the CCU file for NPP. To import it, go to (toolbar) Language --> Define your language... --> Import --> Select CCU.xml --> Close out of the language window --> Language --> Click 'CCU' at the very bottom of the list
+
+* `//<` and `//>` are for folding because I don't think NPP languages can simply fold groups / mfuncs / functions
+* `///` is used instead of `//` for comments to activate proper syntax highlighting
+* `//()` is a special comment
+* `//==` and `=//` activates a special comment box, normally used for documentation like javadocs (`/**` and `*/`)
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
