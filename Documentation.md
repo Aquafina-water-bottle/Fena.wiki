@@ -1144,9 +1144,9 @@ Specify the rcon password here (this is a custom password set under server.prope
 ## MC Options
 * This section is mostly to make commands work with any version past 1.10. Change the following as necessary.
 * General vanilla copy/pastas for each version:
-* * **1.10**: (LINK)
-* * **1.11**: (LINK)
-* * **1.12**: (LINK)
+* * [**1.10**](https://pastebin.com/raw/mtbe5FLG)
+* * [**1.11**](https://pastebin.com/raw/tAGNpkxg)
+* * [**1.12**](https://pastebin.com/raw/9MmqWbva)
 
 ### mcVersion
 This is to ensure that the combiner commands are up to date with the proper minecraft version. Set this to `1` for 1.10.x, `2` for 1.11.x or `3` for 1.12.x.
