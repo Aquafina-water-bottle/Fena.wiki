@@ -290,7 +290,7 @@ ARRAY {GLOBAL Arr_Test}:
 		element3
 	} {
 		element1_1
-		NULL
+		``
 		element1_3
 	}
 
@@ -437,7 +437,8 @@ OPTIONS:
 	[commandOption <true|false>]
 	[combinerOption <true|false>]
 	[filePathFuncOption <Directory>]
-	[keepCoordsOption <true|false>]
+	[parseChangesOption <true|false>]
+	[deleteFunctionFolderOption <true|false>]
 ```
 
 * `blockOption` is what block type all the command block groups will be
@@ -458,6 +459,9 @@ OPTIONS:
 * `parseChangesOption` is an option for parsing small changes to command block groups
 * * If set to true, it will only put changed commands inside the compiler, effectively making it easier to get the command blocks into minecraft if you don't have RCON or 1.12 functions
 * * This is not completely foolproof. It is possible for large enough changes so that groups interfere, so use this wisely (aka only a few small changes)
+* * Defaults to `false`
+* `deleteFunctionFolderOption` is an option for deleting the entire directory as stated by `filePathFuncOption`
+* * I would recommend double checking that the directory is correct by compiling first with this set to false
 * * Defaults to `false`
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -979,14 +983,16 @@ FUNC {Func_Random}:
 	Func_TestingActivate()
 	say $ActivateDefinition$
 	
-FUNC {ACTIVATE Func_Random Func_TestingActivate}: /// puts 'Func_Random' at the end
+///	Both function call 1 and function call 2 are the exact same
+
+///	Function call 1
+FUNC {ACTIVATE Func_Random() Func_TestingActivate}: /// puts 'Func_Random' at the end
 	DEF $ActivateDefinition$ This is a proper definition now
 
-//= The following is exactly the same as the above 'Func_TestingActivate' function
+///	Function call 2
 FUNC {Func_TestingActivate}:
 	DEF $ActivateDefinition$ This is a proper definition now
-Func_Random
-=//
+Func_Random()
 
 Func_TestingActivate() /// results in 'say This is a proper definition now'
 ```
@@ -1074,22 +1080,24 @@ scoreboard teams empty: E> <Team>
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Function Shortcuts
-The only shortcuts there are for functions so far are the usage of nicknames in replacement of the function path.
+Functions can have nicknames, and those nicknames can be used to refer back to the proper function call. If you call a function with a nickname, you do not need to type "function" before it.
 
 **Example**
 ```
 OPTIONS:
 	filePathFuncOption C:\Users\Austin\Documents\Austin\powder game code\eGO\Server Stuff\1.12\world\data\functions\custom
 	
-	
-//= Will return with:
-[Insert stuff here]
+///	C:/Users/Austin/Documents/Austin/powder game code/eGO/Server Stuff/1.12/world/data/functions/custom/init.mcfunction will be the location of the mcfunction file
+//= Will return with the following:
+	say this is a function
+	scoreboard players add @a[m=2] RRti 1
+	function custom:init if execute @a[m=2,score_RRti=10]
 =//
 
-MFUNC {init MFunc_Init}:
+MFUNC {init MFunc_Init}: /// In this case, the nickname is called "MFunc_Init"
 	say this is a function
 	@a[m=2] RRti + 1
-	function MFunc_Init if @a[m=2,RRti<=10]
+	MFunc_Init if @a[m=2,RRti<=10]
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -1192,11 +1200,12 @@ There are plenty of naming conventions, generally for reasons such as syntax hig
 * Most definitions should be enclosed with `$`
 * * Dollar signs are pretty much never used in anything, and dollar signs prevent accidental mismatching of definitions.
 * * Example if you were to make definitions as 'activate' and 'deactivate'. The 'activate' definition might take over the 'deactivate' definition, and this can be avoided if they were instead named as '$activate$' and '$deactivate$'.
+* * Definitions that will be used for calculating anything in a library will be named as `$CCU_Something$`
 * * Otherwise, definitions in libraries will start with `CCU_`
 * Function names should start with `Func_`
 * * Otherwise, functions in libraries will start with `CCU.`
 * Array names should start with `Arr_`
-* * Otherwise, arrays used for scorebaord objectives and scoreboard teams should start with `Obj_`  and `Team_` respectively
+* * Otherwise, arrays used for scoreboard objectives and scoreboard teams should start with `Obj_`  and `Team_` respectively
 * All direct coordinates should be put into arrays or definitions
 * * This is to remember what each pair of coordinates actually mean instead of them being a random set of numbers
 * * This is also to make it easier to move coordinates all at once if necessary
@@ -1243,10 +1252,13 @@ There are additional features for formatting if you're using the CCU.xml file un
 ## Limitations
 Just like any actual language, limitations to the language are to be expected. In this case, there are plenty.
 * CCU doesn't compile. I know, I lied :(
+* * My definition of 'compile' is that the program processes the file at a lower level language
+* * In this case, everything remains in java
 * * This makes the actual processing much slower. Normally, programs will take well under 10 seconds to fully process, but programs that have to go through tens of thousands of numbers in a given `LOOP` will probably take a few minutes, aka a few minutes that could be better spent not waiting.
 * Repeated math calculations could result in an overflow error
 * * Take the Fibonacci sequence example back when we discussed `LOOP` ([Loop](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#loop)). Put the line `PRINT $CalcFib$` right after the line `say Calculating: Index |0| --> $CalcFib$` (with the same number of tab spaces) and you can see an insane number of `CALC(1 + 0)`s everywhere
 * * This is because `CALC` is only parsed once everything around it has been parsed
+* * NOTE: There is a library entry under `utils.ccu` called `CCU.instantCalc` and `CCU.instantGlobalCalc` to make sure this problem doesn't happen
 * There is little to no support for string manipulation or some basic control statements.
 * * Statements such as while, break and continue are not supported, leaving out some key features of most languages
 * Errors are confusing to work with
