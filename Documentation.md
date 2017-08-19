@@ -306,7 +306,7 @@ This splits the given string around matches of the given Split_Strings and creat
 
 **Syntax**
 ```
-SPLIT {[MAX <Integer>][GLOBAL] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
+SPLIT {[MAX <Integer>] [GLOBAL] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
 ```
 
 * MAX <Integer> is the maximum number of splits there are
@@ -1111,7 +1111,9 @@ Below is the explanation of the config file named `CCU.ini`, normally found in t
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## EGO
-This is a special option which should only be set as "true" if you are part of EdgeGamers Organization Minecraft Event Team. If set to true, all settings except the ones with custom file paths will be set to the default EdgeGamers Organization settings. Chances are that you've never heard of this, and if so, it should be set to false if you want to do anything with your config file.
+This is a special option which should only be set as "true" if you are part of EdgeGamers Organization Minecraft Event Team. If set to true, all settings except the ones with custom file paths will be set to the default EdgeGamers Organization settings. Chances are that you've never heard of this, and if so, it should be set to false if you want to do anything with your config file. Defaults to false without a warning message.
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## CCU Options
 ### regFilePath
