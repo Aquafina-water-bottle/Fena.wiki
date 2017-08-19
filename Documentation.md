@@ -1159,6 +1159,7 @@ Specify the rcon password here (this is a custom password set under server.prope
 
 ## MC Options
 * This section is mostly to make commands work with any version past 1.10. Change the following as necessary.
+* Note that the config file is set with 1.12 settings as default.
 * General vanilla copy/pastas for each version:
 * * [**1.10**](https://pastebin.com/raw/mtbe5FLG)
 * * [**1.11**](https://pastebin.com/raw/tAGNpkxg)
