@@ -7,6 +7,7 @@
 
 * [**Primary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#primary-statements)
 * * [Array](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#array)
+* * [Set](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#set)
 * * [Split](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#split)
 * * [Define](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#define)
 * * [Functions & Function Calls](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#functions--function-calls)
@@ -24,9 +25,10 @@
 * * [Exit](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#exit)
 
 * [**Secondary Statements**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#secondary-statements)
+* * [Parse](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#parse)
 * * [Calc](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#calc)
 * * [Integers and Decimals](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#int--dec)
-* * [Sin & Cos & Tan](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#sin--cos--tan)
+* * [Math Functions](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#math-functions)
 
 * [**Shared Characteristics for Variables**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#shared-characteristics-for-variables)
 * * [Number Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#number-parameters)
@@ -222,7 +224,7 @@ The main purpose of arrays are to hold and store large amounts of information wh
 
 **Syntax (Regular)**
 ```
-ARRAY {[GLOBAL] [COORDS|TELE] [ACTIVATE <Name>] <Name>}:
+ARRAY {[GLOBAL|TEMP|RETURN] [COORDS|TELE] [ACTIVATE <Name>] <Name>}:
 	element 1
 	element 2
 	element 3
@@ -230,7 +232,7 @@ ARRAY {[GLOBAL] [COORDS|TELE] [ACTIVATE <Name>] <Name>}:
 
 **Syntax (2D)**
 ```
-ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
+ARRAY {[GLOBAL|TEMP|RETURN] [COORDS|TELE] <Name>}:
 	{
 		element 1
 		element 2
@@ -242,7 +244,7 @@ ARRAY {[GLOBAL|null] [COORDS|TELE] <Name>}:
 	}
 ```
 
-What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+What 'GLOBAL', 'TEMP' and 'RETURN' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 
 What 'COORDS' and TELE' does: [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
 
@@ -301,12 +303,33 @@ say Arr_Test[L] /// Returns '2'
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Split
-This splits the given string around matches of the given Split_Strings and creates an array with the given array name.
+## Set
+This can set a specific element in an array to any given input.
 
 **Syntax**
 ```
-SPLIT {[MAX <Integer>] [GLOBAL] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
+SET <Array_Name[Index1][Index2]> <String>
+```
+
+**Example**
+```
+ARRAY {Arr_UseSet}:
+	say 1
+	say 2
+	say 3
+	
+SET Arr_UseSet[1] say not 2
+say Arr_UseSet[S] /// returns with 'say 1;say not 2;say 3;'
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
+## Split
+This splits the given string around matches of the given Split_Strings and creates an array with the given array name. If no arguments are given or there is no split string inside the ending curly brackets, it will split on every character. 
+
+**Syntax**
+```
+SPLIT {[MAX <Integer>] [GLOBAL|TEMP|RETURN] [COORDS|TELE] <Array_Name> <String>} {Split_String} [{Split_String_2} etc...]
 ```
 
 * MAX <Integer> is the maximum number of splits there are
@@ -318,6 +341,8 @@ SPLIT {GLOBAL Array_Name This is a random string} { } {d}
 say Array_Name[S] /// will return with 'This;is;a;ran;om;string'
 SPLIT {MAX 4 GLOBAL Array_Name This is a random string} { } {d}
 say Array_Name[S] /// will return with 'This;is;a;ran;om string' as it splits it 4 times max
+SPLIT {Arr_Name This is a string}
+say Array_Name[S] /// will return with 'T;h;i;s; ;i;s; ;a; ;s;t;r;i;n;g'
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -327,13 +352,13 @@ Definitions are mainly used to store information and/or shorten sequences of tex
 
 **Syntax**
 ```
-DEF [GLOBAL] [COORDS|TELE] <Name> <Literally_Anything>
+DEF [GLOBAL|TEMP|RETURN] [COORDS|TELE] <Name> <Literally_Anything>
 ```
 
 * Definitions will be parsed literally everywhere except when used at `UNASSIGN` and the definition name name for `DEF`.
 * * This means definitions can be inside definitions
 
-What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+What 'GLOBAL', 'TEMP' and 'RETURN' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 
 What 'COORDS' and 'TELE' does: [Coordinate Parameters](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#coordinate-parameters)
 
@@ -356,7 +381,7 @@ Functions are essentially a way of typing out 'copy/paste' to a block of code. T
 
 **Syntax**
 ```
-FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
+FUNC {[GLOBAL|TEMP|RETURN] [PARSESEP] [ACTIVATE <Another_Name>] <Name>}:
 	literally
 	anything
 	can
@@ -364,7 +389,7 @@ FUNC {[GLOBAL] [ACTIVATE <Another_Name>] <Name>}:
 	here
 ```
 
-What 'GLOBAL' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
+What 'GLOBAL', 'TEMP' and 'RETURN' does: [Visibility](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#visibility)
 
 What 'ACTIVATE' does: [Activate](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#activate)
 
@@ -424,6 +449,8 @@ IMPORT {[LIBRARY|WITHIN] [GETDIR] [GETCOORDS] <File name or directory>}
 * * These can be called back by `File_Name.Grp_Name`
 * `LIBRARY` with `GETDIR` does not need any arguments because this means that the entire library will be imported
 * `WITHIN` with `GETDIR` also does not need any arguments, because this would directly check all the files at the location of the compiled file and one folder above it
+
+Note that the word 'ISIMPORT' will return true if it is an import, while returning false otherwise.
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -722,6 +749,23 @@ Secondary statements can be put pretty much anywhere, meaning they are not restr
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
+## Parse
+Anything inside PARSE() will just remove the escape character to allow definitions, array calls, or literally anything you want to be parsed.
+
+**Syntax**
+```
+PARSE(<Any string>) /// removes any ` in the string
+```
+
+**Example**
+```
+DEF $Test$ asdf
+say `$Test$` /// results in 'say $Test$'
+say PARSE(`$Test$`) /// results in 'say asdf'
+```
+
+[**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
+
 ## Calc
 Pretty much any basic math calculation should work here. Just like all math, everything except brackets must be separated by spaces. Avaliable operators are `%`, `^`, (`*`, `/`,) (`+`, `-`) that said order. Note that CALC is not required in places where math is already done (such as arguments for LOOP and IF)
 
@@ -768,14 +812,17 @@ say INT(3.0 + 10.0 / 3.0) /// returns with 'say 6' (rounded from 6.33)
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
-## Sin & Cos & Tan
-This is your basic trigonometry functions, working with degrees only.
+## Math Functions
+There are plenty of implemented math functions, including `SIN`, `COS`, `TAN`, `ABS`, `LOG`, and `LOG10`.
+
+`SIN`, `COS`, and `TAN`, are your regular trigonometry functions, working with degrees only. `ABS` stands for absolute value, which will make anything negative a positive value. `LOG` is log base e (or natural log / ln) while `LOG10` is log base 10. The change of base formula can be used to change the base of the log calculation (`LOG(Number) / LOG(Base_Number)`)
 
 **Syntax**
 ```
 SIN(<Any math operation or number>)
-COS(<Any math operation or number>)
-TAN(<Any math operation or number>)
+ABS(<Any math operation or number>)
+LOG10(<Any math operation or number>)
+You get the drill lol
 ```
 
 **Example**
@@ -783,6 +830,7 @@ TAN(<Any math operation or number>)
 say SIN(30.0) = CALC(1.0 / 2) = 1/2
 say COS(30.0) = CALC(3 ^ (0.5) / 2) = sqrt(3)/2
 say TAN(30.0) = CALC(1 / (3 ^ 0.5)) = 1/sqrt(3)
+say CALC(LOG(32.0) / LOG(2.0)) = 5
 ```
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
@@ -921,11 +969,13 @@ summon area_effect_cloud $TeleCoords$[x, y, z] {Rotation:[$TeleCoords$[ry]f, $Te
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
 ## Visibility
-For all variables (**definitions**, **functions**, and **arrays**), whether the variables exist or not is based off of their visbility. If the variable is stated in a more encapsulated state with more tab spaces compared to when it is called, it will not work. This can be circumvented by adding `GLOBAL` to the beginning of the variable statement.
+For all variables (**definitions**, **functions**, and **arrays**), whether the variables exist or not is based off of their visbility, which generally means how many tab spaces there are. Variables cannot be used in places where less tab spaces are present, and said variables will be automatically deleted at that state. This can be circumvented by adding `GLOBAL` to the beginning of the variable statement.
+
+Exceptions to the above is with 'IF', 'LOOP' and 'FUNC', meaning that any additional tab spaces within these will not be counted for visibility.
 
 If you make a variable that is the exact same name as another variable but it is more encapsulated, it will create a new variable that can only be used in that more encapsulated state.
 
-**Example**
+**Example NOTE THAT THIS ISN'T UPDATED YET**
 ```
 FUNC {Func_TestingVisibility}:
 	IF {|0| = 23}:
@@ -974,6 +1024,8 @@ say $UnassignMe$ /// will result in the global definition because nothing in the
 Func_UsingUnassignProperly()
 say $UnassignMe$ /// this global definition now will not work
 ```
+
+`TEMP` `RETURN` `PARSESEP` blah blah
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
@@ -1196,8 +1248,6 @@ In case things go awry, look no further to whatever this section is. Feel free t
 * If there is a custom command that isn't vanilla, add it in the config file under the array `minecraftCommandsArray`. If the command takes another command as an argument, put it under `minecraftCommandsExceptionArray`
 * If an execute detect shortcut doesn't seem to be working properly, make sure the block is properly named, If you are 100% sure the block is properly named, put that block name in the config file under the array `blockArray`
 * If something is becoming a score even though it's a proper selector target variable, add it to the config file under the array `targetSelectorArray`
-
-## 
 
 [**Up**](https://github.com/Aquafina-water-bottle/Command-Compiler-Unlimited/wiki/Documentation#table-of-contents)
 
