@@ -1,4 +1,4 @@
-# Command line arguments
+## Command line arguments
 
 Grammar:
 ```
@@ -15,7 +15,7 @@ if the python script was ran under "\function_pack\src"
 # script.py main.ccu ../
 ```
 
-# Separating into mcfunctions
+## Separating into mcfunctions
 
 There is a built-in statement that you can call using `!mfunc name`. Anything past it with an indent will be put into said mcfunction file.
 
@@ -31,7 +31,7 @@ Example:
 ```
 
 
-# Scoreboard shortcuts
+## Scoreboard shortcuts
 
 These are shortcuts for scoreboard teams and scoreboard players.
 
@@ -72,14 +72,14 @@ scoreboard teams leave @a
 scoreboard teams empty RRd_y
 ```
 
-# Execute shortcuts
+## Execute shortcuts
 
 Grammar:
 ```
 execute_cmd ::= "execute"? && selector && coords? && (["detect", "ifblock"] && coords? && block && [INT, STR]?)?
 ```
 
-# Selector shortcuts
+## Selector shortcuts
 
 tl;dr 1.13 ranges
 
