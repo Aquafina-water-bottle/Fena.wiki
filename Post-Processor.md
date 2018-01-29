@@ -1,3 +1,36 @@
+# Command line arguments
+
+Grammar:
+```
+cmd_line_args ::= (path_to_ccu_script && (output_path)? )?
+```
+
+The output_path can be specified as absolute or relative.
+
+Examples
+```
+python C:\path\to\main.py C:\Users\Username\AppData\Roaming\.minecraft\saves\Snapshot 17w18b\data\functions\function_pack\src\main.ccu C:\Users\Username\AppData\Roaming\.minecraft\saves\Snapshot 17w18b\data\functions\function_pack
+
+if the python script was ran under "\function_pack\src"
+# script.py main.ccu ../
+```
+
+# Separating into mcfunctions
+
+There is a built-in statement that you can call using `!mfunc name`. Anything past it with an indent will be put into said mcfunction file.
+
+Grammar:
+```
+mfunc_stmt ::= "mfunc" && STR && NEWLINE & INDENT && suite && DEDENT
+```
+
+Example:
+```
+!mfunc wiki_test
+	say ayy
+```
+
+
 # Scoreboard shortcuts
 
 These are shortcuts for scoreboard teams and scoreboard players.
@@ -38,3 +71,15 @@ scoreboard teams join RRd_y @a
 scoreboard teams leave @a
 scoreboard teams empty RRd_y
 ```
+
+# Execute shortcuts
+
+Grammar:
+```
+execute_cmd ::= "execute"? && selector && coords? && (["detect", "ifblock"] && coords? && block && [INT, STR]?)?
+```
+
+# Selector shortcuts
+
+tl;dr 1.13 ranges
+
