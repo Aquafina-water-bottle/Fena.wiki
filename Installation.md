@@ -4,10 +4,11 @@ This page shows you how to install Fena (NOTE: NOT UPLOADED TO PIP YET SO THIS D
 ```
 pip install fena
 ```
+Congrats, you now have Fena.
 
 
 # Full setup
-This installs all dependencies and optional programs.
+This installs all dependencies and optional programs. tl;dr at the bottom of the page.
 
 
 ## Step 0: Access command line
@@ -15,7 +16,7 @@ The easiest way to enter command line on Windows is by going to any folder, clic
 This also automatically sets the current working directory as the folder you are currently in.
 Otherwise, if you have trouble accessing command line, [click here](https://www.pcsteps.com/1675-run-command-complete-list-windows/).
 
-# Step 1: Dependencies
+## Step 1: Dependencies
 Fena requires Python 3.6 or higher.
 
 ### Method 1: Chocolatey (recommended)
@@ -29,7 +30,7 @@ Make sure you download `pip` if you use this method.
 Downloading `pip` should be the default setting when downloading this.
 
 
-# Step 2: Fena
+## Step 2: Fena
 Run the following in command line: `pip install fena`
 
 
@@ -41,7 +42,7 @@ I recommend Notepad++ as a general purpose text editor and VSCode as an IDE.
 `choco install notepadplusplus vscode`
 
 
-## Full setup tl;dr
+### Full setup tl;dr
 ```
 # install chocolatey through https://chocolatey.org/docs/installation
 
@@ -52,4 +53,5 @@ pip install fena
 # Optional downloads
 choco install python notepadplusplus vscode
 ```
+
 
