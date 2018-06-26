@@ -21,8 +21,10 @@ Fena requires Python 3.6 or higher.
 
 ### Method 1: Chocolatey (recommended)
 To install chocolatey, go to [this url](https://chocolatey.org/docs/installation) and enter whatever they give you in command line.
-Using chocolatey, you can install python by entering the following in command line: `choco install python`
-* Source: [click here](https://chocolatey.org/packages/python/3.6.5)
+Using chocolatey, you can install python by entering the following in command line:
+```
+choco install -y python
+```
 
 ### Method 2: Manually
 You can directly install python 3.6 [here](https://www.python.org/downloads/).
@@ -31,15 +33,26 @@ Downloading `pip` should be the default setting when downloading this.
 
 
 ## Step 2: Fena
-Run the following in command line: `pip install fena`
+Run the following in command line:
+```
+pip install fena
+```
 
 
 ## Step 3: Optional programs
-If you're completely new to everything, you might not have a good text editor or IDE (Integrated Development Environment).
+If you're completely new to programming, you might not have a good text editor or IDE (Integrated Development Environment).
 I recommend Notepad++ as a general purpose text editor and VSCode as an IDE.
+Notepad++ is simply a better version of notepad, and VSCode is an IDE that has support for many languages by plugin makers (including mcfunctions).
+Both are 100% free and open source.
+
+Otherwise, I would recommend [neovim](https://neovim.io/) or [spacemacs](http://spacemacs.org/).
+If you're actually insane, plain [GNU Emacs](https://www.gnu.org/software/emacs/) is the choice for you.
 
 ### Method 1: Chocolatey
-`choco install notepadplusplus vscode`
+Run the following in command line:
+```
+choco install -y notepadplusplus vscode
+```
 
 
 ### Full setup tl;dr
@@ -47,11 +60,17 @@ I recommend Notepad++ as a general purpose text editor and VSCode as an IDE.
 # install chocolatey through https://chocolatey.org/docs/installation
 
 # Fena requires python 3.6+
-choco install python
+choco install -y python
 pip install fena
 
 # Optional downloads
-choco install python notepadplusplus vscode
+choco install -y notepadplusplus vscode
 ```
 
+
+# Sources for chocolatey
+Here are the packages I refer to when installing using chocolatey.
+* Python: [click here](https://chocolatey.org/packages/python/3.6.5)
+* Notepad++: [click here](https://chocolatey.org/packages/notepadplusplus)
+* VSCode: [click here](https://chocolatey.org/packages/vscode)
 
