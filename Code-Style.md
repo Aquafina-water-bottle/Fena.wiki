@@ -1,7 +1,7 @@
 # General naming conventions
 Pretty much everything that you can stylize should be in snake_case
 
-Rationale:
+**Rationale:**
 * Python generally uses snake case, and we are using python for lots of our events
 * Minecraft likes to use snake case for most things
 * * Examples: block names, entity names
@@ -10,24 +10,47 @@ Rationale:
 
 
 # Mcfunction documentation
-There should be comment above all mcfunctions to state its purpose and what entity it is being used on.
-An mcfunction can be "used on" an entity through `execute as <entity> run function ...`.
-If they are multi purpose where they have different functions for different entities, say what it does for each entity.
+There should be comment above all mcfunctions to state its purpose and what entity it is being used as and at.
+A mcfunction can be "used as" an entity through `execute as <entity> run function ...`.
+Similarly, a mcfunction can be "used at" an entity through `execute at <entity> run function ...`.
+If they are multi purpose (have different functions for different entities), say what it does for each entity.
+However, most mcfunctions really shouldn't be multipurpose.
 
-Examples:
+**Rationale:**
+* General documentation reasoning: Simply tells everyone what this mcfunction actually does
+* Tracking what the mcfunction is being used on 
+
+**Format:**
 ```
-# used on players to clear their inventory after any round
+#<as|at|ast> <entity>: description
+```
+* `as`: `execute as entity ...`
+* `at`: `execute at entity ...`
+* `ast`: `execute as entity at @s ...`
+
+**Examples:**
+```
+# as players: clear their inventory after any round
 !mfunc reset_player_after_round:
     clear @s
 
-# used on _stand to count the number of players
-# used on players determine if they get an extra speed boost
+# as _stand: count the number of players
+# as players: determine if they get an extra speed boost
 !mfunc count_players:
     result(_cl @s) if(@a)
     effect @s[type=player,_cl=..4] + $(Effects.SPEED) 1 0 true
+
+# at players: Heals players around them
+# Note that players extremely close to this player will not be healed
+!mfunc heal_others_around:
+    effect @a[dist=0.1..] + $(Effects.HEALTH) 1 0 true
+
+# ast players: Heals themselves if they are under a coal block
+!mfunc heal_others:
+    ifblock(~ ~-1 ~ coal_block) effect @s + $(Effects.HEALTH) 1 0 true
 ```
 
-Entity examples:
+**Entity examples:**
 * `players`: Any arbitrary player, whether they are in the game or not
 * `host`: Any player with `g.host=1`
 * `_stand`: The tag for `_stand` that an armor stand has when initializing an event
@@ -38,12 +61,12 @@ Entity examples:
 ### Common mcfunctions
 There are plenty of mcfunctions that appear in most, if not all events. These mcfunctions MUST have the entity usage as specified below.
 
-Mcfunctions that MUST be in every event:
+**Mcfunctions that MUST be in every event:**
 * `!mfunc init:` The main initialization function used on the host
 * `!mfunc main:` The main repeating function used on arbitrary
 * `!mfunc term:` The main termination function used on arbitrary
 
-Commonly used mcfunctions:
+**Commonly used mcfunctions:**
 * `!mfunc book:` The function to give a book, used on players
 * `!mfunc input/*:` The function to input something to the system, used on the host by the host
 * * This is generally ran as options through the book
@@ -52,11 +75,11 @@ Commonly used mcfunctions:
 # Prefixes
 All objectives, teams, bossbars and tags should be prefixed specifically to the event that it was made for. All prefixes should be fully lowercase to match the snake_case coding style.
 
-Rationale:
+**Rationale:**
 * Prevents mixup between different events
 * Makes it easy to identify where the objectives, teams, bossbars and tags come from
 
-Examples:
+**Examples:**
 * Sand tomb: `st`
 * Block hunt Has Daa: `bh_hd`
 
@@ -66,7 +89,7 @@ Examples:
 These can be used by any event or system arbitrarily.
 Any global prefixes for minecraft dynamic utilities (objectives, teams, bossbars) should only be initialized and terminated in `floo_network/src/main.fena`.
 
-Examples:
+**Examples:**
 * `g.sa` as an objective where a score of 1 means you are in the region for the event
 * `g.x` as an objective to display the x coordinate
 
@@ -74,6 +97,6 @@ Examples:
 These can be used by any event or system arbitrarily. However, the restriction is that they should only be invoked through python methods.
 Similarly, any global python prefixes for minecraft dynamic utilities (objectives, teams, bossbars) should only be initialized and terminated in `floo_network/src/main.fena`.
 
-Examples:
+**Examples:**
 * `gp.tp` as an objective to teleport players to a certain event using a certain id
 
