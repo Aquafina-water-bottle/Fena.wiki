@@ -1,5 +1,3 @@
-
-# Gamerules
 These are the list of possible gamerules for the event server (version **1.12**), specifically for the main world.
 Some gamerules should not ever be changed, while some can be.
 Here are the expected settings for said gamerules.
@@ -7,11 +5,11 @@ Note that regardless of the priority, they should always be reset back to their 
 
 
 ## High priority
-These gamerules should never be changed for any reason what so ever, because changing them will affect other events unintentionally.
+These gamerules should **NEVER** be changed for any reason what so ever, because changing them will affect other events or the server unintentionally.
 
 #### `/gamerule commandBlockOutput false`
 Rationale:
-* Your chat will be spammed like there's no tomorrow. What's the fun in that?
+* Everyone's chat will be spammed like no tomorrow.
 
 #### `/gamerule doFireTick false`
 Rationale:
@@ -21,11 +19,12 @@ Rationale:
 #### `/gamerule doMobSpawning false`
 Rationale:
 * Mobs should never naturally spawn, since you can summon them easily enough.
-* We have lots of dark places under and in our maps, where if this is set to true in one event, it might affect many others
+* We have lots of dark places under and in our maps, where if this is set to true in one event, mobs will spawn in other maps.
 
 #### `/gamerule logAdminCommands false`
 Rationale:
-* Prevents the server log file from being spammed (this builds up gigabytes of text over time)
+* Prevents the server log file from being spammed
+* This prevents the log file from being literal gigabytes in size (this happened before)
 
 #### `/gamerule randomTickSpeed 0`
 Rationale:
