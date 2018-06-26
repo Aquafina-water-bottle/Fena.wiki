@@ -23,6 +23,8 @@ However, most mcfunctions really shouldn't be multipurpose.
 **Format:**
 ```
 # <as|at|ast> <entity>: description
+!mfunc foobar:
+    ...
 ```
 * `as`: `execute as entity ...`
 * `at`: `execute at entity ...`
@@ -39,12 +41,12 @@ However, most mcfunctions really shouldn't be multipurpose.
 
 **Examples:**
 ```
-# as players: clear their inventory after any round
+# as players: Clear their inventory after any round
 !mfunc reset_player_after_round:
-    clear @s
+    item @s - *
 
-# as _stand: count the number of players
-# as players: determine if they get an extra speed boost
+# as _stand: Count the number of players
+# as players: Gives an extra extra speed boost if player num <= 4
 !mfunc count_players:
     result(_cl @s) if(@a)
     effect @s[type=player,_cl=..4] + $(Effects.SPEED) 1 0 true
@@ -90,7 +92,7 @@ All objectives, teams, bossbars and tags should be prefixed specifically to the 
 ## Special prefixes:
 ### `g`: Global usage
 These can be used by any event or system arbitrarily.
-Any global prefixes for minecraft dynamic utilities (objectives, teams, bossbars) should only be initialized and terminated in `floo_network/src/main.fena`.
+Any global prefixes for minecraft dynamic utilities (objectives, teams, bossbars) should only be initialized, terminated and documented in `floo_network/src/main.fena`.
 
 **Examples:**
 * `g.sa` as an objective where a score of 1 means you are in the region for the event
@@ -98,8 +100,10 @@ Any global prefixes for minecraft dynamic utilities (objectives, teams, bossbars
 
 ### `gp`: Global python usage
 These can be used by any event or system arbitrarily. However, the restriction is that they should only be invoked through python methods.
-Similarly, any global python prefixes for minecraft dynamic utilities (objectives, teams, bossbars) should only be initialized and terminated in `floo_network/src/main.fena`.
+Similarly to global prefixes, any minecraft dynamic utility with global python prefixes are defined under `floo_network/src/main.fena`.
 
 **Examples:**
-* `gp.tp` as an objective to teleport players to a certain event using a certain id
+* `gp.tp`: objective to teleport players to a certain event using an the event's id
+* `gp.sp`: objective to set player's spawmpoints to a certain event using the event's id
+
 
