@@ -1,0 +1,55 @@
+This page shows you how to install Fena (NOTE: NOT UPLOADED TO PIP YET SO THIS DOESN'T WORK).
+
+# Just downloading Fena
+```
+pip install fena
+```
+
+
+# Full setup
+This installs all dependencies and optional programs.
+
+
+## Step 0: Access command line
+The easiest way to enter command line on Windows is by going to any folder, clicking on the path (below the toolbar) and type `cmd` or `powershell`.
+This also automatically sets the current working directory as the folder you are currently in.
+Otherwise, if you have trouble accessing command line, [click here](https://www.pcsteps.com/1675-run-command-complete-list-windows/).
+
+# Step 1: Dependencies
+Fena requires Python 3.6 or higher.
+
+### Method 1: Chocolatey (recommended)
+To install chocolatey, go to [this url](https://chocolatey.org/docs/installation) and enter whatever they give you in command line.
+Using chocolatey, you can install python by entering the following in command line: `choco install python`
+* Source: [click here](https://chocolatey.org/packages/python/3.6.5)
+
+### Method 2: Manually
+You can directly install python 3.6 [here](https://www.python.org/downloads/).
+Make sure you download `pip` if you use this method.
+Downloading `pip` should be the default setting when downloading this.
+
+
+# Step 2: Fena
+Run the following in command line: `pip install fena`
+
+
+## Step 3: Optional programs
+If you're completely new to everything, you might not have a good text editor or IDE (Integrated Development Environment).
+I recommend Notepad++ as a general purpose text editor and VSCode as an IDE.
+
+### Method 1: Chocolatey
+`choco install notepadplusplus vscode`
+
+
+## Full setup tl;dr
+```
+# install chocolatey through https://chocolatey.org/docs/installation
+
+# Fena requires python 3.6+
+choco install python
+pip install fena
+
+# Optional downloads
+choco install python notepadplusplus vscode
+```
+
