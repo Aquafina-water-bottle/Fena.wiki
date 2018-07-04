@@ -2,7 +2,11 @@ This page shows you how to install Fena (NOTE: NOT UPLOADED TO PIP YET SO THIS D
 
 # tl;dr
 ```
+# windows
 pip install fena
+
+# linux
+python3 -m pip install --user fena
 ```
 
 
@@ -36,9 +40,16 @@ Downloading `pip` should be the default setting when downloading this.
 
 ## Step 2: Fena
 Run the following in command line:
+* Windows:
 ```
 pip install fena
 ```
+
+* Linux:
+```
+python3 -m pip install --user fena
+```
+
 
 
 ## Step 3: Optional programs
@@ -68,7 +79,11 @@ You can install vscode [here](https://code.visualstudio.com/download).
 # Fena requires python 3.6+
 choco install -y python
 
+# windows
 pip install fena
+
+# linux
+python3 -m pip install --user fena
 
 # Optional downloads
 choco install -y notepadplusplus vscode
