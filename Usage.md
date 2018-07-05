@@ -1,6 +1,22 @@
 Through command line, you can run `fena.py <your_file_name>` in command line. For general help, enter `fena.py -h`.
 
 # Command line arguments
+```
+$ fena.py -h
+Fena: semantic_version=7.0.0, public_version=0.4.0-ALPHA
+usage: fena.py [-h] [-c] [-d] file_name [output_path]
+
+positional arguments:
+file_name    main fena file
+output_path  the directory in which all mcfunctions will be created, with
+             the default being 'functions/fena'
+
+optional arguments:
+  -h, --help   show this help message and exit
+  -c, --clean  removes all mcfunction files inside the output directory
+  -d, --debug  puts say commands at the front of each mcfunction to show who
+               is running it
+```
 
 ## `[output_path]`
 This is an optional argument to specify where any mcfunctions will be actually outputted.
