@@ -6,7 +6,7 @@ This page shows you how to install Fena (NOTE: NOT UPLOADED TO PIP YET SO THIS D
 pip install fena
 
 # linux
-python3 -m pip install --user fena
+pip3 install fena
 ```
 
 
@@ -83,7 +83,7 @@ choco install -y python
 pip install fena
 
 # linux
-python3 -m pip install --user fena
+pip3 install fena
 
 # Optional downloads
 choco install -y notepadplusplus vscode
