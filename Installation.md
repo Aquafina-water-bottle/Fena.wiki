@@ -1,5 +1,3 @@
-This page shows you how to install Fena (NOTE: NOT UPLOADED TO PIP YET SO THIS DOESN'T WORK).
-
 # tl;dr
 ```
 # windows
@@ -47,14 +45,14 @@ pip install fena
 
 * Linux:
 ```
-python3 -m pip install --user fena
+pip3 install fena
 ```
 
 
 
 ## Step 3: Optional programs
 If you're completely new to programming, you might not have a good text editor or IDE (Integrated Development Environment).
-I recommend Notepad++ as a general purpose text editor and VSCode as an IDE.
+I recommend Notepad++ as a general purpose text editor and VSCode as an IDE (it's technically a general purpose text editor, but it can be extended enough to be close enough to an IDE).
 Notepad++ is simply a better version of notepad, and VSCode is an IDE that has support for many languages by plugin makers (including mcfunctions).
 Both are 100% free and open source.
 
