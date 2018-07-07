@@ -7,40 +7,35 @@ Within each fena file, each mcfunction and dynamic utility should be documented.
 * * This makes documentation for these even more crutial because they are not self explanitory
 
 # Mcfunction documentation
-There should be comment above all mcfunctions to state its purpose and what entity it is being used as and at.
-A mcfunction can be "used as" an entity through `execute as <entity> run function ...`.
-Similarly, a mcfunction can be "used at" an entity through `execute at <entity> run function ...`.
+There should be comment above all mcfunctions to state its purpose and what entity it is being used as.
 If they are multi purpose (have different functions for different entities), say what it does for each entity.
 However, most mcfunctions really shouldn't be multipurpose.
 
 **Format**
 ```
-# <as|at|ast> <entity> OR arbitrary: description
+# <entity|arbitrary>: description
 !mfunc foobar:
     ...
 ```
-* `as`: `execute as entity ...`
-* `at`: `execute at entity ...`
-* `ast`: `execute as entity at @s ...`
 
 **Examples**
 ```
-# as players: Clear their inventory after any round
+# players: Clear their inventory after any round
 !mfunc reset_player_after_round:
     item @s - *
 
-# as _stand: Count the number of players
-# as players: Gives an extra extra speed boost if player num <= 4
+# _stand: Count the number of players
+# players: Gives an extra extra speed boost if player num <= 4
 !mfunc count_players:
     result(_cl @s) if(@a)
     effect @s[type=player,_cl=..4] + $(Effects.SPEED) 1 0 true
 
-# at players: Heals players around them
+# players: Heals players around them
 # Note that players extremely close to this player will not be healed
 !mfunc heal_others_around:
     effect @a[dist=0.1..] + $(Effects.HEALTH) 1 0 true
 
-# ast players: Heals themselves if they are under a coal block
+# players: Heals themselves if they are under a coal block
 !mfunc heal_others:
     ifblock(~ ~-1 ~ coal_block) effect @s + $(Effects.HEALTH) 1 0 true
 ```
