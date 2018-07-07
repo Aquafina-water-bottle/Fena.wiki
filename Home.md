@@ -1,4 +1,5 @@
-This is a minecraft preprocessor language for 1.12 that harnesses the power of (a slightly different format of) pyexpander and command shortcuts to allow for less verbose commands and near-backwards compatability to 1.13.
+This is a minecraft preprocessor language for 1.12 that harnesses the power of (a slightly different format of) pyexpander and
+command shortcuts to allow for less verbose commands and near-backwards compatability to 1.13.
 Ultimately, this preprocessor aims to make minecraft commands more readable and generally nicer to work with.
 There is a separate python library found [here](https://gitlab.com/ego-mc-events/EdgeGamers-Events) (under lib) to assist your command needs.
 

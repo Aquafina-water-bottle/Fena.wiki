@@ -1,0 +1,46 @@
+Statements are anything starting with an exclamation mark.
+So far, there are only three statements to work with in 1.12.
+
+## `!set`
+pass
+
+## `!mfunc`
+```
+# fena.py -d test_mfunc.fena
+
+# This defines a mcfunction of the given name.
+# in this case, this will create `hello.mcfunction`.
+!mfunc hello:
+    say hello
+
+# If you want, a literal string can be used
+# A literal string was originally there to define a full path, but this is NOT supported for this version of Fena.
+# A full path should only be supported for the 1.13 version of Fena.
+!mfunc "hello2":
+    say hello2
+
+# As said above, if the debug mode is enabled, this option removes the debug command from this function
+!mfunc without_debug debug=false
+    say no debug
+```
+
+turns to
+
+```
+/functions/fena/hello.mcfunction
+    say debug mode: running hello
+    say hello
+
+/functions/fena/hello2.mcfunction
+    say debug mode: running hello2
+    say hello2
+
+/functions/fena/without_debug.mcfunction
+    say no debug
+
+```
+
+## `!folder`
+pass
+
+
