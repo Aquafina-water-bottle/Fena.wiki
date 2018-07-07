@@ -230,43 +230,44 @@ $for(mfunc_input in mfunc_inputs):
 turns to
 
 ```
-/functions/fena/calc_input_countdown.mcfunction
+functions/fena/calc_input_countdown.mcfunction
     scoreboard players operation &Countdown virus.cl = @s virus.icd
-    scoreboard players operation &Countdown virus.cl *= 20 g.number
+    scoreboard players operation &Countdown virus.cl *= 20 number
     scoreboard players operation &CountdownTotalSeconds virus.cl = @s virus.icd
     scoreboard players operation &CountdownMinutes virus.cl = @s virus.icd
-    scoreboard players operation &CountdownMinutes virus.cl /= 60 g.number
-    scoreboard players operation @s virus.icd %= 60 g.number
+    scoreboard players operation &CountdownMinutes virus.cl /= 60 number
+    scoreboard players operation @s virus.icd %= 60 number
     scoreboard players operation &CountdownSeconds virus.cl = @s virus.icd
     scoreboard players reset &CountdownAdditional virus.cl
     execute @s[score_virus.icd=9] ~ ~ ~ scoreboard players set &CountdownAdditional virus.cl 0
     scoreboard players set @s virus.icd 0
 
-/functions/fena/calc_input_gametime.mcfunction
+/mnt/c/Users/Austin-zs/Documents/Austin/powder game code/Programming/Github/Fena.wiki/functions/fena/calc_input_gametime.mcfunction
     scoreboard players operation &GameTime virus.cl = @s virus.igt
-    scoreboard players operation &GameTime virus.cl *= 20 g.number
+    scoreboard players operation &GameTime virus.cl *= 20 number
     scoreboard players operation &GameTimeTotalSeconds virus.cl = @s virus.igt
     scoreboard players operation &GameTimeMinutes virus.cl = @s virus.igt
-    scoreboard players operation &GameTimeMinutes virus.cl /= 60 g.number
-    scoreboard players operation @s virus.igt %= 60 g.number
+    scoreboard players operation &GameTimeMinutes virus.cl /= 60 number
+    scoreboard players operation @s virus.igt %= 60 number
     scoreboard players operation &GameTimeSeconds virus.cl = @s virus.igt
     scoreboard players reset &GameTimeAdditional virus.cl
     execute @s[score_virus.igt=9] ~ ~ ~ scoreboard players set &GameTimeAdditional virus.cl 0
     scoreboard players set @s virus.igt 0
 
-/functions/fena/calc_input_glowing.mcfunction
+/mnt/c/Users/Austin-zs/Documents/Austin/powder game code/Programming/Github/Fena.wiki/functions/fena/calc_input_glowing.mcfunction
     scoreboard players operation &GlowingUntil virus.cl = @s virus.igl
-    scoreboard players operation &GlowingUntil virus.cl *= 20 g.number
+    scoreboard players operation &GlowingUntil virus.cl *= 20 number
     scoreboard players operation &GlowingUntilTotalSeconds virus.cl = @s virus.igl
     scoreboard players operation &GlowingUntilMinutes virus.cl = @s virus.igl
-    scoreboard players operation &GlowingUntilMinutes virus.cl /= 60 g.number
-    scoreboard players operation @s virus.igl %= 60 g.number
+    scoreboard players operation &GlowingUntilMinutes virus.cl /= 60 number
+    scoreboard players operation @s virus.igl %= 60 number
     scoreboard players operation &GlowingUntilSeconds virus.cl = @s virus.igl
     scoreboard players reset &GlowingUntilAdditional virus.cl
     execute @s[score_virus.igl=9] ~ ~ ~ scoreboard players set &GlowingUntilAdditional virus.cl 0
     scoreboard players set @s virus.igl 0
 
-/functions/fena/display_settings.mcfunction
+/mnt/c/Users/Austin-zs/Documents/Austin/powder game code/Programming/Github/Fena.wiki/functions/fena/display_settings.mcfunction
     title @s actionbar {"text":"","extra":[{"text":"Initial game time: [","color":"green"},{"score":{"name":"&GameTimeMinutes","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":":","color":"yellow","bold":"true"},{"score":{"name":"&GameTimeAdditional","objective":"virus.cl"},"color":"yellow","bold":"true"},{"score":{"name":"&GameTimeSeconds","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":" (","color":"yellow"},{"score":{"name":"&GameTimeTotalSeconds","objective":"virus.cl"},"color":"yellow"},{"text":"s)","color":"yellow"},{"text":"], Glowing until: [","color":"green"},{"score":{"name":"&GlowingUntilMinutes","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":":","color":"yellow","bold":"true"},{"score":{"name":"&GlowingUntilAdditional","objective":"virus.cl"},"color":"yellow","bold":"true"},{"score":{"name":"&GlowingUntilSeconds","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":" (","color":"yellow"},{"score":{"name":"&GlowingUntilTotalSeconds","objective":"virus.cl"},"color":"yellow"},{"text":"s)","color":"yellow"},{"text":"], Countdown: [","color":"green"},{"score":{"name":"&CountdownMinutes","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":":","color":"yellow","bold":"true"},{"score":{"name":"&CountdownAdditional","objective":"virus.cl"},"color":"yellow","bold":"true"},{"score":{"name":"&CountdownSeconds","objective":"virus.cl"},"color":"yellow","bold":"true"},{"text":" (","color":"yellow"},{"score":{"name":"&CountdownTotalSeconds","objective":"virus.cl"},"color":"yellow"},{"text":"s)","color":"yellow"},{"text":"]","color":"green"}]}
+
 ```
 

@@ -1,4 +1,5 @@
 ### Fena:
+* [[Home|Home]]
 * [[Installation|Installation]]
 * [[Usage|Usage]]
 * [[Config|Config]]
@@ -14,7 +15,7 @@
 * [[Code Documentation Style|Code-Documentation]]
 * [[Code style|Code-Style]]
 * [[Gamerules|Gamerules]]
-* [[Safeguards|Safeguards]]
+* [[Best Practices|Best-Practices]]
 * [[Library Overview|Library-Overview]]
 
 ### External Links:

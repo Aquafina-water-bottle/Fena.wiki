@@ -1,4 +1,4 @@
-These are the list of possible gamerules for the event server (version **1.12**), specifically for the main world.
+These are the list of possible gamerules for the event server (version **1.12**), specifically for the main world and APPS world.
 Some gamerules should not ever be changed, while some can be.
 Here are the expected settings for said gamerules.
 Note that regardless of the priority, they should always be reset back to their default values after the event.
@@ -34,7 +34,7 @@ Generally, these are safe to enable or disable for testing purposes.
 * `/gamerule doWeatherCycle false`
 * `/gamerule gameLoopFunction -`
 * `/gamerule keepInventory false`
-* `/gamerule maxCommandChainLength ???`
+* `/gamerule maxCommandChainLength 10000`
 * `/gamerule maxEntityCramming 24`
 * `/gamerule sendCommandFeedback true`
 * `/gamerule mobGriefing false`

@@ -2,7 +2,17 @@ Statements are anything starting with an exclamation mark.
 So far, there are only three statements to work with in 1.12.
 
 ## `!set`
-pass
+This sets certain variables that act like an in file config.
+The two options are `constobj` and `prefix`.
+
+**`prefix`**
+This is used to define the prefix for scoreboard objectives, teams, and tags.
+All three have their associated shortcuts, and for the prefix to apply you MUST use the shortcuts.
+
+**Examples**
+
+**Rationale:**
+
 
 ## `!mfunc`
 ```

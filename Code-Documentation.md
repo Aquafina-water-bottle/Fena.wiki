@@ -13,7 +13,7 @@ Similarly, a mcfunction can be "used at" an entity through `execute at <entity> 
 If they are multi purpose (have different functions for different entities), say what it does for each entity.
 However, most mcfunctions really shouldn't be multipurpose.
 
-**Format:**
+**Format**
 ```
 # <as|at|ast> <entity> OR arbitrary: description
 !mfunc foobar:
@@ -23,7 +23,7 @@ However, most mcfunctions really shouldn't be multipurpose.
 * `at`: `execute at entity ...`
 * `ast`: `execute as entity at @s ...`
 
-**Examples:**
+**Examples**
 ```
 # as players: Clear their inventory after any round
 !mfunc reset_player_after_round:
@@ -48,7 +48,7 @@ However, most mcfunctions really shouldn't be multipurpose.
 ## Common mcfunctions
 There are plenty of mcfunctions that appear in most, if not all events. These mcfunctions MUST have the entity usage as specified below.
 
-**Mcfunctions that MUST be in every event:**
+**Mcfunctions that MUST be in every event**
 * `!mfunc init:` The main initialization function used on the host
 * `!mfunc main:` The main repeating function used on arbitrary
 * `!mfunc term:` The main termination function used on arbitrary
@@ -65,7 +65,7 @@ Minecraft dynamic utilities (as defined by me for a lack of a better name) are o
 All of these should be initialized through their respective DynamicUtilityGroup.new() method.
 Each multiline string automatically ignore comments, so documentation can be placed in said comments.
 
-**Format:**
+**Format**
 ```
 # objectives
 # <entity> [(<calc_type>)]: description
@@ -82,10 +82,6 @@ _obj _ Display Name
 # teams
 # <entity>: description
 _team Display Name
-
-# bossbars
-# <entity>: description
-_bb Display Name
 ```
 * Note that calc_type is optional.
 * Entities are the same format as stated above
