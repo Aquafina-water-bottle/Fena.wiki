@@ -19,6 +19,7 @@ To prevent anything bad from happening, do one or more of the following:
 * * eg. `/kill @e[name=hello,c=2]`
 
 **Rationale**
+
 You can kill literally every entity with a mistype.
 We have many entities in the world that aren't easily replacable if you kill them.
 For example, various item frames, paintings, etc.
@@ -49,6 +50,7 @@ When displaying text, `/say` should only be used for debugging / testing purpose
 Instead, `/tellraw` should be used to actually display text for an event, among other things such as `/title`.
 
 **Rationale**
+
 For the most part, you can literally replicate an entire say comand with a tellraw command.
 Not only is a say command ugly, but it gives you little to no control on what is actually outputted.
 
