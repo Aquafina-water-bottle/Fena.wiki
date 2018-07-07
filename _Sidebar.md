@@ -1,4 +1,4 @@
-Fena:
+### Fena:
 * [[Installation|Installation]]
 * [[Usage|Usage]]
 * [[Config|Config]]
@@ -9,7 +9,7 @@ Fena:
 * [[Debugging|Debugging]]
 * [[Examples|Examples]]
 
-EGO Events (topics in no particular order):
+### EGO Events (topics in no particular order):
 * [[File System|File-System]]
 * [[Code Documentation Style|Code-Documentation]]
 * [[Code style|Code-Style]]
@@ -17,7 +17,7 @@ EGO Events (topics in no particular order):
 * [[Safeguards|Safeguards]]
 * [[Library Overview|Library-Overview]]
 
-External Links:
+### External Links:
 * [Pyexpander Documentation](http://pyexpander.sourceforge.net/reference-expander.html)
 * [MC Commands Discord](https://discord.gg/QAFXFtZ)
 * [EGO Events Repo](https://gitlab.com/ego-mc-events/EdgeGamers-Events/)
