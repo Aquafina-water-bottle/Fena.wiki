@@ -72,7 +72,9 @@ say For example, # this is not a comment.
 ```
 
 # Other random info
-* A bad grammar for the entire language can be found [here](../blob/fenalib/parser.py)
+* A grammar for the entire Fena language can be found [here](../blob/fenalib/parser.py)
+* * Note that this is extremely modified BNF??? TODO check
 * Debug files can be found under `site-packages/fenalib/log` for the three layers of preprocessing
+* * More info on this in the [[debugging|Debug]] section
 * Pyexpander documentation can be found [here](http://pyexpander.sourceforge.net/reference-expander.html)
 

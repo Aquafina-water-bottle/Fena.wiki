@@ -1,3 +1,4 @@
 *.fena
 *.txt
+*.vim
 /functions

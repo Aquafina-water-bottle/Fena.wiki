@@ -16,6 +16,7 @@ There is a tl;dr for this section too at the bottom of the page.
 
 ## Step 0: Access command line
 The easiest way to enter command line on Windows is by going to any folder, clicking on the path (below the toolbar) and type `cmd` or `powershell`.
+TODO make sure it's ran as administrator
 This also automatically sets the current working directory as the folder you are currently in.
 Otherwise, if you have trouble accessing command line, [click here](https://www.pcsteps.com/1675-run-command-complete-list-windows/).
 
