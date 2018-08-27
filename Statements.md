@@ -9,9 +9,15 @@ The two options are `constobj` and `prefix`.
 This is used to define the prefix for scoreboard objectives, teams, and tags.
 All three have their associated shortcuts, and for the prefix to apply you MUST use the shortcuts.
 
+**`constobj`**
+This is used to define the constant number objective, where a fake player name as a number maps to the exact same number as a value.
+For example, an example command to set the number for the objective is `scoreboard players set 1 <constobj> 1`.
+This is used for the shortcuts
+
 **Examples**
 
 **Rationale:**
+All three have their associated shortcuts, and for the prefix to apply you MUST use the shortcuts.
 
 
 ## `!mfunc`

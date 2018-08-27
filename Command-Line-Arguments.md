@@ -18,6 +18,7 @@ optional arguments:
 ## `[output_path]`
 This is an optional argument to specify where any mcfunctions will be actually outputted.
 For 1.12, if an output path is specified, it is expected that a directory called "functions" exists somewhere above the output path.
+When this is NOT specified, this will automatically output all functions under `{cwd}/functions/fena/`, where `cwd` is the current working directory (where fena.py was ran).
 
 ## `-d, --debug`
 Enabling debug mode simply puts a say command at the top of each mcfunction that enables it.
