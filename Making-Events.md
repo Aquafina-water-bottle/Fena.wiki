@@ -7,6 +7,7 @@ Any command line arguments should be documented inside the `make.py` script, alo
 This can be ran simply by typing `fena.py` in command line as your first argument.
 
 This file is not very extensible by design in terms of how many different files it can compile.
+
 **Rationale:**
 * Its main purpose is simply to compile one file and output it in some other area, with some additional command line arguments
 * Each environment for mcfunctions will likely be drastically different
