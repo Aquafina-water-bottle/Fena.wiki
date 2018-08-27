@@ -40,8 +40,8 @@ This is a utility geared to building all events under a subdirectory, so you don
 If you want to build just one file, `fena.py` can be used 
 
 **Examples:**
-* `../../../make.py build all` when your cwd is under `functions/ego/blockhunt` will re-compile all of the blockhunt maps.
-* `../../make.py build anvil_drop and sand_tomb` when your cwd is under `functions/ego` will re-compile anvil_drop and sand_tomb
+* `../../../make.py build all` when your [[cwd|Terminology#cwd]] is under `functions/ego/blockhunt` will re-compile all of the blockhunt maps.
+* `../../make.py build anvil_drop and sand_tomb` when your [[cwd|Terminology#cwd]] is under `functions/ego` will re-compile anvil_drop and sand_tomb
 
 # Making Events
 You can easily make certain events through the templates and editing some json / fena files.
@@ -56,7 +56,7 @@ There are three general types of races:
   * Finish line (not yet implemented)
 
 Making each race should follow a similar format:
-1. Set your cwd to the races directory `cd functions/ego/races`
+1. Set your [[cwd|Terminology#cwd]] to the races directory `cd functions/ego/races`
 2. Create the new template `../../../make.py template <template name> <race name>`
    * **Template Names:**
      * Checkpoint: `cp_race`
@@ -78,7 +78,7 @@ Making each race should follow a similar format:
 
 ## Blockhunt
 Each block hunt map is extremely standard, most of which have no additional commands.
-1. Set your cwd to the blockhunt directory `cd functions/ego/blockhunt`
+1. Set your [[cwd|Terminology#cwd]] to the blockhunt directory `cd functions/ego/blockhunt`
 2. Create the new template `../../../make.py template blockhunt <blockhunt name>`
 3. Modify the json file under `blockhunt/<blockhunt name>/src/main.json`
    * Comments for what fields should be under the json file will be under `blockhunt/<blockhunt name>/src/main.fena`

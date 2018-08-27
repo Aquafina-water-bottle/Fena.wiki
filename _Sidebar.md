@@ -9,6 +9,7 @@
 * [[Command Shortcuts|Command-Shortcuts]] (NEEDS PAGE)
 * [[Debugging|Debugging]]
 * [[Examples|Examples]]
+* [[Terminology|Terminology]]
 
 ### EGO Events (topics in no particular order):
 * [[File System|File-System]]
@@ -17,7 +18,7 @@
 * [[Gamerules|Gamerules]]
 * [[Best Practices|Best-Practices]]
 * [[Library Overview|Library-Overview]]
-* [[make.py|Make-Event]]
+* [[Making Events & make.py|Making-Events]]
 * [[Other Scripts|Other-Scripts]] (NEEDS PAGE)
 
 ### Commands tutorial (1.12, incomplete)
