@@ -1,13 +1,14 @@
 This is a minecraft preprocessor language for 1.12 that harnesses the power of (a slightly different format of) pyexpander and
 command shortcuts to allow for less verbose commands and near-backwards compatability to 1.13.
 Ultimately, this preprocessor aims to make minecraft commands more readable and generally nicer to work with.
-There is a separate python library found [here](https://gitlab.com/ego-mc-events/EdgeGamers-Events) (under lib) to assist your command needs.
+There is a separate python library found [here](https://gitlab.com/ego-mc-events/EdgeGamers-Events) (under lib) to assist your command needs,
+with documentation for that under "Library Overview" on the sidebar.
 
 **In general:**
 * It is just easier to show what this preprocessor does with [[a few examples|Examples]].
 * If all goes well, installing should be a simple, three to four command line process [[found here|Installation]].
 * The main purpose of this language is to support the Minecraft events server for EdgeGamers Organization.
-* A 1.13 version will soon be supported with a very similar language syntax.
+* A 1.13 version will soon (I say "soon" loosely because uni is comming up) be supported with a very similar language syntax.
 
 
 ## What this is not
@@ -16,6 +17,7 @@ Instead, this works with actual python language logic, so there is `if some_int 
 
 This is NOT a preprocessor that has built in "magic", so you can't pull out random functions like `raycast(selector, max_dist)`.
 All functions must be hard coded in some existing python library, or put into the script itself.
+Therefore, any "magic" can actually be easily analyzed, and said functions or classes should have proper documentation.
 
 **Rationale:**
 * Both of the above are how they are because "magic" implies overhead
