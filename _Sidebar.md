@@ -18,8 +18,8 @@
 * [[Gamerules|Gamerules]]
 * [[Best Practices|Best-Practices]]
 * [[Library Overview|Library-Overview]]
+* [[Contributing-Contributing]] (NEEDS PAGE, git flow feature)
 * [[Making Events & make.py|Making-Events]]
-* [[Other Scripts|Other-Scripts]] (NEEDS PAGE)
 
 ### Commands tutorial (1.12, incomplete)
 * [[Index|Index-v12]] (NEEDS PAGE)
@@ -28,7 +28,7 @@
 * [[2: Entities & Execute|Tutorial-v12-2]]
 * [[3: Objectives & Integers|Tutorial-v12-3]]
 * [[4: Mcfunctions & Basic Algorithms|Tutorial-v12-4]]
-* [[5: Fena|Tutorial-v12-5]] (NEEDS PAGE)
+* [[5: Fena12 Overview|Tutorial-v12-5]] (NEEDS PAGE)
 
 ### Commands tutorial (1.13, super incomplete)
 * [[Index|Index-v13]]
@@ -40,8 +40,8 @@
 * [MC Commands Discord](https://discord.gg/QAFXFtZ)
 * [EGO Events Repo](https://gitlab.com/ego-mc-events/EdgeGamers-Events/)
 * [Byte of Python](https://python.swaroopch.com/)
-* [TODO 1.12 tutorial](TO FUCKING DO)
-* [TODO 1.12 tutorial](TO FUCKING DO)
-* [Slicedlime 1.13 command differences](https://www.youtube.com/watch?v=uO41sptfGt8)
-* [TODO 1.13 command tutorial](TO FUCKING DO)
+* [1.12 tutorial](TO FUCKING DO)
+* [1.12 tutorial](TO FUCKING DO)
+* [Slicedlime: 1.13 command differences](https://www.youtube.com/watch?v=uO41sptfGt8)
+* [1.13 command tutorial](TO FUCKING DO)
 
