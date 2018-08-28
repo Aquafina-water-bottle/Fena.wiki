@@ -1,10 +1,10 @@
 # Making Events
 This will be a high level documentation of how to use templates and `make.py`.
-Any command line arguments should be documented inside the `make.py` script, along with `make.py --help`.
+Any [[command line|Terminology#command-line]] arguments should be documented inside the `make.py` script, along with `make.py --help`.
 
 # `fena.py`
 `fena.py` is the main file that comes with `pip install fena`.
-This can be ran simply by typing `fena.py` in command line as your first argument.
+This can be ran simply by typing `fena.py` in [[command line|Terminology#command-line]] as your first argument.
 
 This file is not very extensible by design in terms of how many different files it can compile.
 
@@ -42,11 +42,13 @@ If you want to build just one file, `fena.py` can be used
 
 **Examples:**
 * `../../../make.py build all` when your [[cwd|Terminology#cwd]] is under `functions/ego/blockhunt` will re-compile all of the blockhunt maps.
-* `../../make.py build anvil_drop and sand_tomb` when your [[cwd|Terminology#cwd]] is under `functions/ego` will re-compile anvil_drop and sand_tomb
+* `../../make.py build anvil_drop and sand_tomb` when your cwd is under `functions/ego` will re-compile anvil_drop and sand_tomb
 
 # Making Events
 You can easily make certain events through the templates and editing some json / fena files.
-The following will show you how to make the following events:
+
+## Prerequisite
+1. Make you sure you have installed everything correctly
 
 ## Races
 There are three general types of races:
@@ -57,6 +59,7 @@ There are three general types of races:
   * Finish line (not yet implemented)
 
 Making each race should follow a similar format:
+0. Look at the [[prerequisites|Making-Events#prerequisite]]
 1. Set your [[cwd|Terminology#cwd]] to the races directory `cd functions/ego/races`
 2. Create the new template `../../../make.py template <template name> <race name>`
    * **Template Names:**
@@ -91,7 +94,7 @@ Each block hunt map is extremely standard, most of which have no additional comm
 
 ## Virus
 Making a virus map should be extremely similar to blockhunt, since they quite literally use the same base library.
-1. Set your cwd to the virus directory `cd functions/ego/virus`
+1. Set your [[cwd|Terminology#cwd]] to the virus directory `cd functions/ego/virus`
 2. Create the new template `../../../make.py template virus <virus name>`
 3. Modify the json file under `virus/<virus name>/src/main.json`
    * Comments for what fields should be under the json file will be under `virus/<virus name>/src/main.fena`
